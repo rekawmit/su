@@ -1,0 +1,58 @@
+#+STARTUP: overview latexpreview
+* Course overview :mm2001:
+
+|----+------------------------------------------------------------------------------------------+-------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------|
+|    | Innehåll                                                                                 | Läs                                                         | Inlärning                                                                                                                                                                                     | Problemlösning                                                          |
+|----+------------------------------------------------------------------------------------------+-------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------|
+|  1 | Funktioner                                                                               | EN 1.1–1.2, 1.3.1                                           | ENÖ 0.69, 1.3, 1.7, 1.8, 1.10, 1.13, 1.15, 1.21, 1.26, 1.58                                                                                                                                   |                                                                         |
+|  2 | Potens-, exponential- och logaritmfunktioner                                             | EN 1.6.1 (repetition), 1.6.2–1.6.3, 1.7.1–1.7.2             | ENÖ 1.61, 1.66, 1.67, 1.69, 1.64, 1.65, 1.70–1.72; Analys1-PS1 Problem 18–20                                                                                                                  | ENÖ 1.68; Analys1-PS1 Problem 21, 22                                    |
+|  3 | Trigonometriska funktioner                                                               | EN 1.9.1–1.9.3                                              | ENÖ 1.93, 1.94, 1.95, 1.99, 1.100, 1.102, 1.106bef, 1.107, 1.109; Analys1-PS1 Problem 1–9, 13–15, 17                                                                                          | ENÖ 1.104, 1.111; Analys1-PS1 Problem 12, 16                            |
+|  4 | Inversa funktioner. Arcusfunktionerna                                                    | EN 1.8, 1.10                                                | ENÖ 1.84, 1.85, 1.87abde, 1.89bc, 1.90ab, 1.92 (vid behov även 1.122–1.124). OBS: 1.85 kräver inga beräkningar; i 1.90ab räcker det att skissa funktionen. Analys1-PS1 Problem 10, 11, 24, 25 | ENÖ 1.126, 1.128 (eventuellt även 1.91, 1.151b); Analys1-PS1 Problem 23 |
+|  5 | Gränsvärden för talföljder. Talet e                                                      | EN 2.3 (t.o.m. Exempel 15), andra delen av 2.4 (talföljder) | ENÖ 2.11, 2.30, 2.31                                                                                                                                                                          | ENÖ 2.38; Analys1-PS2: 21, 22                                           |
+|  6 | Gränsvärden för funktioner                                                               | EN 2.1, 2.3 (andra delen), 2.4 (första delen)               | ENÖ 2.3, 2.4, 2.8bdfgil, 2.9, 2.14ae, 2.16bc, 2.22cd                                                                                                                                          | ENÖ 2.6, 2.37, 2.38                                                     |
+|  7 | Kontinuitet. Asymptoter                                                                  | EN 2.2, 2.5.1 (2.5.2–2.5.3 frivilligt)                      | ENÖ 2.17b, 2.5, 2.19–2.21, 2.26, (vid behov 1.30) 2.28                                                                                                                                        | ENÖ 2.18, 2.29; Analys1-PS2: 23, 24, 25                                 |
+|  8 | Derivata. Tangent och normal                                                             | EN 3.1–3.3 (t.o.m. formuleringen av kedjeregeln)            | ENÖ 3.1be, 3.6                                                                                                                                                                                | ENÖ 3.8, 3.29, 3.40, 3.43; Analys1-PS2: 26, 27                          |
+|  9 | Räkneregler för derivata. Lokala extremvärden                                            | EN 3.3–3.5 (fram till medelvärdessatsen)                    | ENÖ 3.10def, 3.11hi, 3.13, 3.16, 3.17, 3.19, 3.21; Analys1-PS2 Problem 1–15                                                                                                                   | ENÖ 3.23, 3.38, 3.44, 3.45; Analys1-PS2: 28                             |
+| 10 | Medelvärdessatsen. Monotonitet                                                           | EN 3.5–3.6                                                  | ENÖ 3.27a, 3.31, 3.32, 3.37; Analys1-PS2 Problem 16–20                                                                                                                                        | ENÖ 3.26, 3.43                                                          |
+| 11 | Tillämpning av derivata: grafritning                                                     | EN 4.1, 4.2, 4.6                                            | ENÖ: Undersök funktionerna i 4.1abce och 4.6 m.a.p. lokala extrempunkter, konvexitet och asymptoter. Rita grafen.                                                                             | ENÖ 4.31, 4.35                                                          |
+| 12 | Primitiv funktion. Partiell integration. Variabelsubstitution                            | EN 5.1                                                      | ENÖ 5.2f, 5.6, 5.9bd, 5.10bce, 5.16bc, 5.17a–c; Analys1-PS3 Problem 1–11                                                                                                                      | ENÖ 5.16ad, 5.17d, 5.20                                                 |
+| 13 | Riemannintegralen                                                                        | EN 6.1, 6.2, 6.3 (t.o.m. triangelolikheten)                 | ENÖ 6.1be; Analys1-PS3 Problem 12–14                                                                                                                                                          | ENÖ 6.2, 6.3; Analys1-PS3 Problem 15–16                                 |
+| 14 | Teori för integraler. Analysens huvudsats och insättningsformeln. Generaliserad integral | EN 6.3–6.5                                                  | ENÖ 6.17a, 6.26ab, 6.27                                                                                                                                                                       | ENÖ 6.9, 6.12ad, 6.15a, 6.18b, 6.33ade, 6.45                            |
+| 15 | Reserv och repetition                                                                    |                                                             | Exempeltentor, Analys del 1; Gamla tentor MM2001                                                                                                                                              |                                                                         |
+|----+------------------------------------------------------------------------------------------+-------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------|
+
+* Modul 3
+
+Show $7$ inspection relationships associated with the unit circle for $\cos$ and $\sin$.
+Show the cosine subtraction formula and derive $8$ fundamental trignometric formulas from it. (More in the future)
+Show the Auxiliary angle method.
+Show "the law of cosines" and "the law of sines".
+Show "SAS area formula".
+
+** Good example
+Solve the equation:
+\[
+\sqrt(3) \sin(2x) - \cos(2x) = \sqrt(3).
+\]
+
+** Answer
+\[
+x = \frac{\pi}{4} + \pi k
+\]
+
+\[
+x = \frac{5 \pi}{12} + \pi k
+\]
+
+
+
+* som problme :drill:mm2001_ana1:tangent:
+:PROPERTIES:
+:ID: 23423
+:SOURCE: mm2001:ana1-ps1
+:END:
+** Hint
+
+** Answer
+this is the answer
+
