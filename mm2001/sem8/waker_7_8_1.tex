@@ -1,0 +1,74 @@
+% Created 2026-12-02 Wed 00:03
+% Intended LaTeX compiler: pdflatex
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\date{\today}
+\title{Seminarium 8, Tim Waker Grupp 7, Version 1}
+\hypersetup{
+ pdfauthor={},
+ pdftitle={Seminarium 8, Tim Waker Grupp 7, Version 1},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={},
+ pdflang={English}}
+\begin{document}
+
+\maketitle
+\section{Problem}
+\label{sec:orgb225304}
+Bestäm största och minsta värde för funktionen
+\[
+f(x,y) = \cos{x} \sin{y}
+\]
+på området \(D = \{(x,y): 0 \le x \le \pi , 0 \le y \le \pi \}\).
+\section{Lösning}
+\label{sec:orga732af2}
+Funktionen \(f\) är kontinuerlig och definierad på den kompakta mängden \(D\) och
+antar därför ett största/minsta värde antingen i inre stationära punkter, punkter där
+\(f\) ej är partiellt deriverbar eller punkter på randen till \(D\).
+De partiella derivatorna till \(f\) är
+\[
+\frac{\partial f}{\partial x} = -\sin{x} \sin{y}
+\]
+\[
+\frac{\partial f}{\partial y} = \cos{x} \cos{y}
+\]
+och vi söker punkter som uppfyller
+\[
+\frac{\partial f}{\partial x} = 0
+\]
+\[
+\frac{\partial f}{\partial y} = 0.
+\]
+Eftersom det inte existerar några \(x,y \in (0,\pi)\) sådana att
+\[
+\frac{\partial f}{\partial x} = -\sin{x} \sin{y} = 0,
+\]
+saknar \(f\) inre stationära punkter.
+Vi observerar även att de partiella derivatorna existerar i alla punkter i \(D\), vilket betyder att vi bara
+behöver undersöka randen till \(D\).
+Randen består av de \(4\) hörnpunkterna \((0,0), (0,\pi), (\pi,0), (\pi, \pi)\) och linjerna
+\(y = 0, y = \pi, x = 0, x = \pi\). Funktionen \(f\) har funktionsvärdet \(f(x,y) = 0\) i alla
+hörnpunkterna samt för linjerna \(y = 0\) och \(y = \pi\) vilket ger oss två linjer att undersöka,
+nämligen \(x = 0\) och \(x = \pi\).
+Parametrisering längs dessa två linjer ger oss att
+\[
+h_{1}(t) = f(0,t) = \sin{t}, t \in [0,\pi]
+\]
+\[
+h_{2}(t) = f(\pi,t) = -\sin{t}, t \in [0,\pi].
+\]
+Det blir tydligt att \(h_{1}\) antar minsta värde \(0\) i en av hörnpunkterna och största värde \(1\) i punkten \((0,\frac{\pi}{2})\) och att \(h_{2}\) antar största värde \(0\) i en av hörnpunkterna  och minsta värde \(-1\) i punkten \((\pi, \frac{\pi}{2})\).
+Sammanfattningsvis har \(f\) största värde \(f(0,\frac{\pi}{2}) = 1\) och minsta värde \(f(\pi,\frac{\pi}{2}) = -1\).
+\end{document}

@@ -23,7 +23,7 @@
 
 * Modul 3
 
-Show $7$ inspection relationships associated with the unit circle for $\cos$ and $\sin$.
+Show $9$ inspection relationships associated with the unit circle for $\cos$ and $\sin$.
 Show the cosine subtraction formula and derive $8$ fundamental trignometric formulas from it. (More in the future)
 Show the Auxiliary angle method.
 Show "the law of cosines" and "the law of sines".
@@ -32,7 +32,7 @@ Show "SAS area formula".
 ** Good example
 Solve the equation:
 \[
-\sqrt(3) \sin(2x) - \cos(2x) = \sqrt(3).
+\sqrt{3} \sin{2x} - \cos{2x} = \sqrt{3}.
 \]
 
 ** Answer
