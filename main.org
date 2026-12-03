@@ -2,6 +2,7 @@
 #+HTML_HEAD: <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
 #+STARTUP: overview latexpreview
 #+OPTIONS: toc:nil num:nil html-style:nil html-postamble:nil
+#+export_file_name: index
 
 * Kurser
 ** MM2001
