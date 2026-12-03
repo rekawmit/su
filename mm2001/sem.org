@@ -1,6 +1,5 @@
-
 #+TITLE: All Seminars
-#+STARTUP: overview latexpreview
+#+STARTUP: overview
 #+OPTIONS: toc:nil
 * Seminarium 1
 ** Problem
@@ -143,6 +142,42 @@ som slutligen ger tangentlinjen
 y = -32 + 26x.
 \]
 
+* Seminarium 5
+** Problem
+Talföljden $a_1 a_2 \ldots$ är definerad med rekursion enligt följande:
+$a_1 = 1 \quad a_2 = 2 \quad a_{n+1} = 5a_n - 6a_{n-1}, \quad n \geq 2$.
+
+** Lösning
+Vi ser direkt att $a_1 = 1 \quad a_2 = 2 \quad a_3 = 4 \quad a_4 = 8$. Det verkar som att
+$a_n = 2^{n-1}$.
+Vi undersöker basfallen för $n = 1, 2$ och erhåller att $2^{1-1} = 1$, $2^{2-1} = 2$ och ser
+att det överensstämmer med resultatet ovan. Låt oss anta att formeln $a_k = 2^{k-1}$ gäller
+för något $k$ och $k - 1$ då $k \geq 2$ s.a.
+\begin{gather*}
+a_k = 2^{k-1} \\
+a_{k-1} = 2^{k-2}.
+\end{gather*}
+Då måste det också gälla för $k + 1$ s.a.
+\[
+a_{k+1} = 2^k,
+\]
+vi måste då bevisa att
+\[
+a_{k+1} = 5a_k - 6a_{k-1}.
+\]ppp
+Högerledet kan skrivas som
+\[
+5a_k - 6a_{k-1}
+\]
+och med induktionsantagandet implicerar det att
+\begin{gather*}
+5(2^{k-1} - 1) - 6(2^{k-2}) \\
+\iff \frac{5(2^k)}{2} - \frac{6(2^k)}{4} \\
+\iff \frac{10(2^k)}{4} - \frac{6(2^k)}{4} \\
+\iff \frac{2^k(10 - 6)}{4} = 2^k
+\end{gather*}
+Som är lika med $a_{k+1}$. Enligt induktionsprincipen gäller formeln $a_k = 2^{k-1}$ för
+alla $k \geq 2$.
 * Seminarium 6
 ** Problem
 Beräkna gränsvärdet
@@ -175,7 +210,6 @@ Därmed ges svaret av
 \[
 \lim_{x \to 0} \frac{6\sin(x) + \ln(1 + x^3) - 6x}{x\arctan(x)^2 - x^3} = \frac{-3}{40}.
 \]
-
 
 * Seminarium 7
 ** Problem
