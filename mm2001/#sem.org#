@@ -1,0 +1,295 @@
+#+TITLE: All Seminars
+#+STARTUP: overview latexpreview
+#+OPTIONS: toc:nil
+* Seminarium 1
+** Problem
+Om $n$ är ett heltal sådant att $3 \mid n$, då är $9$ en delare till $(4n+3)^2$.
+** Bevis
+Att $3$ delar $n$ och $9$ delar $(4n+3)^2$ betyder enlight sats 5.2 (ALG) att det
+existerar några heltal $a, b$ sådanna att
+\[
+n = a \cdot 3
+\]
+och
+\[
+(4n+3)^2 = b \cdot 9.
+\]
+Vilket ger att
+\[
+(4n+3)^2 = (4(a \cdot 3) + 3)^2 = (12a+3)^2 = (3(3a+1))^2 = 9(3a+1)^2.
+\]
+Vi ser att det slutgiltliga uttrycket innehåller två faktorer, $9$ och $(3a+1)^2$.
+Eftersom $(3a+1)^2 = c$ för något $c \in \mathbb{Z}$ kan vi skriva att
+\[
+(4n+3)^2 = c \cdot 9.
+\]
+vilket är enligt definition $9 \mid (4n+3)^2$. Beviset är klart.
+
+* Seminarium 2
+** Problem
+Lös rotekvationen $\sqrt{2x+3} + \sqrt{x-2} = 2, \quad x \in \mathbb{R}$.
+
+** Lösning
+Vi betraktar rotekvationen för alla reella $x$. Eftersom termen $\sqrt{2x+3}$ inte är
+definerad för $x \geq -\frac{3}{2}$ och termen $\sqrt{x-2}$ inte är definerad för $x \geq 2$,
+så gäller olikheten $x \geq 2$. Efter addition av $-\sqrt{x-2}$ på bägge sidor får vi
+den ekvivalenta ekvationen
+\begin{equation}
+\label{eq:sem2-1}
+\sqrt{2x+3} = 2 - \sqrt{x-2}.
+\end{equation}
+Notera att vänsterledet är positivt och då måste högerledet också vara positivt,
+detta uppnås när
+\[
+\sqrt{x-2} \leq 2
+\]
+och eftersom $x \geq 2$, följer det efter kvadrering av vänster och högerled att
+\[
+x - 2 \leq 4 \iff x \leq 6.
+\]
+Då måste olikheten $2 \leq x \leq 6$ gälla. Kvadrering av vänsterled och högerled av ekvation
+\eqref{eq:sem2-1} ger att
+\[
+2x + 3 = \left(2 - \sqrt{x-2}\right)^2 = 4 - 4\sqrt{x-2} + (x-2) = 2 + x - 4\sqrt{x-2},
+\]
+som är ekvivalent mped
+\[
+x + 1 = -4\sqrt{x-1}.
+\]
+Observera att vänsterledet är positivt när $2 \leq x \leq 6$, medans högerledet alltid
+kommer vara negativt vilket betyder att ekvationen saknar lösning.
+
+#+TITLE: Seminarium 3
+#+AUTHOR: Tim Waker, Grupp 7
+
+* Seminarium 3
+** Problem
+Beräkna gränsvärdet
+\[
+\lim_{x \to 1} \frac{\sqrt[3]{x} - 1}{\sqrt[4]{x} - 1}.
+\]
+
+** Lösning
+Gränsvärdet
+\[
+\lim_{x \to 1} \frac{\sqrt[3]{x} - 1}{\sqrt[4]{x} - 1}
+\]
+är inte definerat när $x \to 1$ eftersom nämnaren då går mot noll. Vi gör
+variabelbytet $t^{12} = x$ och ser att $t \to 1$ då $x \to 1$, vilket ger
+\[
+\lim_{t \to 1} \frac{\sqrt[3]{t^{12}} - 1}{\sqrt[4]{t^{12}} - 1}
+= \lim_{t \to 1} \frac{t^4 - 1}{t^3 - 1}.
+\]
+Täljaren kan förenklas med den omvända konjugatregeln till
+\[
+t^4 - 1 = (t^2 - 1)(t^2 + 1) = (t - 1)(t + 1)(t^2 + 1),
+\]
+och nämnaren kan förenklas till
+\[
+t^3 - 1 = (t - 1)(t^2 + t + 1),
+\]
+så att
+\begin{align*}
+&\lim_{t \to 1} \frac{t^4 - 1}{t^3 - 1} \\
+&= \lim_{t \to 1} \frac{(t - 1)(t + 1)(t^2 + 1)}{(t - 1)(t^2 + t + 1)} \\
+&= \lim_{t \to 1} \frac{(t + 1)(t^2 + 1)}{(t^2 + t + 1)} = \frac{4}{3}.
+\end{align*}
+* Seminarium 4
+** Problem
+Bestäm alla tangenter till funktionen $f(x) = x^3 - x + 22$ som går igenom punkten $(0, -32)$.
+
+** Lösning
+En tangent kan med hjälp av enpunktsformeln skrivas på formen
+\[
+\frac{y - y_0}{x - x_0} = k
+\]
+där $x - x_0 \neq 0$ som är ekvivalent med
+\[
+y = y_0 + k(x - x_0).
+\]
+Insättning av punkten $P = (0, -32)$ i enpunktsformeln ger tangentlinjen
+\[
+y = y_0 + k(x - x_0) = -32 + k(x - 0) = -32 + kx.
+\]
+
+Vi söker skärningspunkter mellan tangentlinjen och $f(x)$. Om vi observerar att $k$-värdet för
+tangentlinjen och derivatan för $f(x)$ i skärningspunkten måste vara identiska följer det att
+\[
+y = -32 + kx = -32 + f'(x)x = -32 + (3x^2 - 1)x,
+\]
+där vi använt oss av att
+\[
+f'(x) = 3x^2 - 1.
+\]
+
+Vidare måste tangentlinjen och funktionen dela $y$-koordinat i skärningspunkten som ger att
+\begin{gather*}
+f(x) = y \\
+\Rightarrow x^3 - x + 22 = -32 + (3x^2 - 1)x
+\end{gather*}
+som har lösningen $x = 3$. Funktionens $y$-koordinat i $x = 3$ beräknas till
+\[
+f(3) = 3^3 - 3 + 22 = 46,
+\]
+som då ger skärningspunkten $(3, 46)$. Tangentlinjens $k$-värde beräknas med denna skärningspunkt
+så att
+\begin{gather*}
+y = -32 + kx \\
+\iff k = \frac{y + 32}{x} = \frac{46 + 32}{3} = \frac{78}{3} = 26,
+\end{gather*}
+som slutligen ger tangentlinjen
+\[
+y = -32 + 26x.
+\]
+
+* Seminarium 6
+** Problem
+Beräkna gränsvärdet
+\[
+\lim_{x \to 0} \frac{6\sin(x) + \ln(1 + x^3) - 6x}{x\arctan(x)^2 - x^3}.
+\]
+
+** Lösning
+För att lösa uppgiften kommer Maclaurinutvecklingarna för $\sin(x)$, $\arctan(x)$ och
+$\ln(1 + u)$ användas, där $u$ kommer ifrån variabel substitutionen $u = x^3$. Notera att
+både $x^3$ och $u$ går mot $0$ när $x$ går mot $0$. Maclaurinutvecklingarna ges av
+\begin{gather*}
+\sin(x) = x - \frac{x^3}{3!} + \frac{x^5}{5!} + x^7 B_1(x) \\
+\ln(1 + u) = u + u^2 B_2(u) = x^3 + x^6 B_2(x^3) \\
+\arctan(x) = x - \frac{x^3}{3} + x^5 B_3(x)
+\end{gather*}
+för några begränsade funktioner $B_1, B_2, B_3$. Detta insatt i gränsvärdet ger oss att
+\begin{align*}
+&\lim_{x \to 0} \frac{6\sin(x) + \ln(1 + x^3) - 6x}{x\arctan(x)^2 - x^3} \\
+&= \lim_{x \to 0} \frac{6\left(x - \frac{x^3}{3!} + \frac{x^5}{5!} + x^7 B_1(x)\right) + x^3 + x^6 B_2(x^3) - 6x}{x\left(x - \frac{x^3}{3} + x^5 B_3(x)\right)^2 - x^3} \\
+&= \lim_{x \to 0} \frac{\frac{x^5}{20} + x^7 6B_1(x) + x^6 B_2(x^3)}{x\left(x - \frac{x^3}{3} + x^5 B_3(x)\right)^2 - x^3} \\
+&= \lim_{x \to 0} \frac{x^5\left(\frac{1}{20} + x^2 6B_1(x) + xB_2(x^3)\right)}{x\left(x - \frac{x^3}{3} + x^5 B_3(x)\right)^2 - x^3} \\
+&= \lim_{x \to 0} \frac{x^5\left(\frac{1}{20} + x^2 6B_1(x) + xB_2(x^3)\right)}{x\left(x^2 - 2\frac{x^4}{3} + \frac{10x^6}{9} - \frac{x^8 B_3}{3} + x^5 B_3(x)\left(x - \frac{x^3}{3} + x^5 B_3\right)\right) - x^3} \\
+&= \lim_{x \to 0} \frac{x^5\left(\frac{1}{20} + x^2 6B_1(x) + xB_2(x^3)\right)}{-2\frac{x^5}{3} + \frac{10x^7}{9} - \frac{x^9 B_3}{3} + x^6 B_3(x)\left(x - \frac{x^3}{3} + x^5 B_3\right)} \\
+&= \lim_{x \to 0} \frac{x^5\left(\frac{1}{20} + x^2 6B_1(x) + xB_2(x^3)\right)}{x^5\left(-2\frac{1}{3} + \frac{10x^2}{9} - \frac{x^4 B_3}{3} + xB_3(x)\left(x - \frac{x^3}{3} + x^5 B_3\right)\right)} \\
+&= \lim_{x \to 0} \frac{\frac{1}{20} + x^2 6B_1(x) + xB_2(x^3)}{-2\frac{1}{3} + \frac{10x^2}{9} - \frac{x^4 B_3}{3} + xB_3(x)\left(x - \frac{x^3}{3} + x^5 B_3\right)}
+= \frac{\frac{1}{20}}{\frac{-2}{3}} = \frac{-3}{40}.
+\end{align*}
+Därmed ges svaret av
+\[
+\lim_{x \to 0} \frac{6\sin(x) + \ln(1 + x^3) - 6x}{x\arctan(x)^2 - x^3} = \frac{-3}{40}.
+\]
+
+
+* Seminarium 7
+** Problem
+För varje reell paramter $a$, bestäm antalet lösningar till ekvationssystemet
+\begin{equation*}
+\begin{cases}
+(4-a)x_1 + 2x_2 - x_3 = -1 \\
+-2x_1 + (1-a)x_2 - 2x_3 = 2 \\
+-x_1 + 2x_2 + (4-a)x_3 = -1.
+\end{cases}
+\end{equation*}
+** Lösning
+För att bestämma om ekvationssystemet har en, oändligt många eller inga lösningar
+för något $a \in \Re$ använder vi oss ut av Gausselimination och variabelsubstitutionen
+$t = 4 - a$, där $1 - a = 1 - (4 - t) = t - 3$. Detta ger oss följande, där
+kolumn $1 - 3$ är koefficientmatrisen till ekvationssystemet och 4:e kolumnen
+högerledet
+\begin{equation*}
+\begin{bmatrix}
+t & 2 & -1 & -1 \\
+-2 & t-3 & -2 & 2 \\
+-1 & 2 & t & -1
+\end{bmatrix}.
+\end{equation*}
+Multiplicera rad $3$ med $-1$ och byt sedan plats på rad $3$ och rad $1$ som ger
+\begin{equation*}
+\begin{bmatrix}
+1 & -2 & -t & 1 \\
+-2 & t-3 & -2 & 2 \\
+t & 2 & -1 & -1
+\end{bmatrix}.
+\end{equation*}
+Multiplicera rad 1 med $2$ och addera det till rad $2$ som ger
+\begin{equation*}
+\begin{bmatrix}
+1 & -2 & -t & 1 \\
+0 & t-7 & -2-2t & 4 \\
+t & 2 & -1 & -1
+\end{bmatrix}.
+\end{equation*}
+Multiplicera rad $1$ med $-t$ och addera det till rad $3$ som ger
+\begin{equation*}
+\begin{bmatrix}
+1 & -2 & -t & 1 \\
+0 & t-7 & -2-2t & 4 \\
+0 & 2(t+1) & (t+1)(t-1) & -(t+1)
+\end{bmatrix}.
+\end{equation*}
+Vi kan här observera att på rad 3, om $t = -1$ får vi en fri variabel och
+systemet kommer få oändligt med lösningar eftersom både rad 1 och 2 då
+innehar pivotelement. Vidare reducering av systemet ger att 
+\begin{equation*}
+\begin{bmatrix}
+1 & -2 & -t & 1 \\
+0 & 2(t-7) & -4-4t & 8 \\
+0 & 0 & t^2 - 4t + 11 & -1-t
+\end{bmatrix}.
+\end{equation*}
+Om ekvationen $t^2 - 4t + 11 = 0$ och någon av dess lösningarna ger att $-1 - t \neq 0$, saknar
+systemet lösning, men eftersom
+\[
+t^2 - 4t + 11 \leftrightarrow t = 2 \pm \sqrt{\frac{16}{4} - \frac{44}{4}}
+\]
+ser vi direkt att det inte finns några reella lösningar till ekvationen således kan
+inte systemet sakna lösning och alla andra val av $t$ ger exakt en lösning.
+Sammanfattningsvis har systemet oändligt med lösningar då $t = -1 \leftrightarrow a = 5$
+och en lösning för resterande $a \in \Re$.
+* Seminarium 8
+** Problem
+Bestäm största och minsta värde för funktionen
+\[
+f(x,y) = \cos{x} \sin{y}
+\]
+på området $D = \{(x,y): 0 \le x \le \pi , 0 \le y \le \pi \}$.
+
+** Lösning
+Funktionen $f$ är kontinuerlig och definierad på den kompakta mängden $D$ och
+antar därför ett största/minsta värde antingen i inre stationära punkter, punkter där
+$f$ ej är partiellt deriverbar eller punkter på randen till $D$.
+De partiella derivatorna till $f$ är
+\[
+\frac{\partial f}{\partial x} = -\sin{x} \sin{y}
+\]
+\[
+\frac{\partial f}{\partial y} = \cos{x} \cos{y}
+\]
+och vi söker punkter som uppfyller
+\[
+\frac{\partial f}{\partial x} = 0
+\]
+\[
+\frac{\partial f}{\partial y} = 0.
+\]
+Eftersom det inte existerar några $x,y \in (0,\pi)$ sådana att
+\[
+\frac{\partial f}{\partial x} = -\sin{x} \sin{y} = 0,
+\]
+saknar $f$ inre stationära punkter.
+Vi observerar även att de partiella derivatorna existerar i alla punkter i $D$, vilket betyder att vi bara
+behöver undersöka randen till $D$.
+Randen består av de $4$ hörnpunkterna $(0,0), (0,\pi), (\pi,0), (\pi, \pi)$ och linjerna
+$y = 0, y = \pi, x = 0, x = \pi$. Funktionen $f$ har funktionsvärdet $f(x,y) = 0$ i alla
+hörnpunkterna samt för linjerna $y = 0$ och $y = \pi$ vilket ger oss två linjer att undersöka,
+nämligen $x = 0$ och $x = \pi$.
+Parametrisering längs dessa två linjer ger oss att
+\[
+h_{1}(t) = f(0,t) = \sin{t}, t \in [0,\pi]
+\]
+\[
+h_{2}(t) = f(\pi,t) = -\sin{t}, t \in [0,\pi].
+\]
+Det blir tydligt att $h_{1}$ antar minsta värde $0$ i en av hörnpunkterna och största värde $1$ i punkten $(0,\frac{\pi}{2})$ och att $h_{2}$ antar största värde $0$ i en av hörnpunkterna  och minsta värde $-1$ i punkten $(\pi, \frac{\pi}{2})$.
+Sammanfattningsvis har $f$ största värde $f(0,\frac{\pi}{2}) = 1$ och minsta värde $f(\pi,\frac{\pi}{2}) = -1$.
+
+
+
+
+
