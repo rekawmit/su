@@ -29,11 +29,13 @@ Show the Auxiliary angle method.
 Show "the law of cosines" and "the law of sines".
 Show "SAS area formula".
 
+
 ** Good example
 Solve the equation:
 \[
 \sqrt{3} \sin{2x} - \cos{2x} = \sqrt{3}.
 \]
+
 
 ** Answer
 \[
