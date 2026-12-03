@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-03 Thu 12:36 -->
+<!-- 2026-12-03 Thu 14:36 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>All Seminars</title>
@@ -229,13 +229,102 @@
 <body>
 <div id="content" class="content">
 <h1 class="title">All Seminars</h1>
-<div id="outline-container-orgb4fd7dc" class="outline-2">
-<h2 id="orgb4fd7dc"><span class="section-number-2">1.</span> Seminarium 7</h2>
+<div id="outline-container-orga4e5b6a" class="outline-2">
+<h2 id="orga4e5b6a"><span class="section-number-2">1.</span> Seminarium 1</h2>
 <div class="outline-text-2" id="text-1">
 </div>
-<div id="outline-container-org70b7842" class="outline-3">
-<h3 id="org70b7842"><span class="section-number-3">1.1.</span> Problem</h3>
+<div id="outline-container-org2f0b559" class="outline-3">
+<h3 id="org2f0b559"><span class="section-number-3">1.1.</span> Problem</h3>
 <div class="outline-text-3" id="text-1-1">
+<p>
+Om \(n\) är ett heltal sådant att \(3 \mid n\), då är \(9\) en delare till \((4n+3)^2\).
+</p>
+</div>
+</div>
+<div id="outline-container-orgef1997d" class="outline-3">
+<h3 id="orgef1997d"><span class="section-number-3">1.2.</span> Lösning</h3>
+<div class="outline-text-3" id="text-1-2">
+<p>
+Att \(3\) delar \(n\) och \(9\) delar \((4n+3)^2\) betyder enlight sats 5.2 (ALG) att det
+existerar några heltal \(a, b\) sådanna att
+\[
+n = a \cdot 3
+\]
+och
+\[
+(4n+3)^2 = b \cdot 9.
+\]
+Vilket ger att
+\[
+(4n+3)^2 = (4(a \cdot 3) + 3)^2 = (12a+3)^2 = (3(3a+1))^2 = 9(3a+1)^2.
+\]
+Vi ser att det slutgiltliga uttrycket innehåller två faktorer, \(9\) och \((3a+1)^2\).
+Eftersom \((3a+1)^2 = c\) för något \(c \in \mathbb{Z}\) kan vi skriva att
+\[
+(4n+3)^2 = c \cdot 9.
+\]
+vilket är enligt definition \(9 \mid (4n+3)^2\). Beviset är klart.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orge0022ba" class="outline-2">
+<h2 id="orge0022ba"><span class="section-number-2">2.</span> Seminarium 2</h2>
+<div class="outline-text-2" id="text-2">
+</div>
+<div id="outline-container-org8546133" class="outline-3">
+<h3 id="org8546133"><span class="section-number-3">2.1.</span> Problem</h3>
+<div class="outline-text-3" id="text-2-1">
+<p>
+Lös rotekvationen \(\sqrt{2x+3} + \sqrt{x-2} = 2, \quad x \in \mathbb{R}\).
+</p>
+</div>
+</div>
+<div id="outline-container-org697540e" class="outline-3">
+<h3 id="org697540e"><span class="section-number-3">2.2.</span> Lösning</h3>
+<div class="outline-text-3" id="text-2-2">
+<p>
+Vi betraktar rotekvationen för alla reella \(x\). Eftersom termen \(\sqrt{2x+3}\) inte är
+definerad för \(x \geq -\frac{3}{2}\) och termen \(\sqrt{x-2}\) inte är definerad för \(x \geq 2\),
+så gäller olikheten \(x \geq 2\). Efter addition av \(-\sqrt{x-2}\) på bägge sidor får vi
+den ekvivalenta ekvationen
+</p>
+\begin{equation}
+\label{eq:sem2-1}
+\sqrt{2x+3} = 2 - \sqrt{x-2}.
+\end{equation}
+<p>
+Notera att vänsterledet är positivt och då måste högerledet också vara positivt,
+detta uppnås när
+\[
+\sqrt{x-2} \leq 2
+\]
+och eftersom \(x \geq 2\), följer det efter kvadrering av vänster och högerled att
+\[
+x - 2 \leq 4 \iff x \leq 6.
+\]
+Då måste olikheten \(2 \leq x \leq 6\) gälla. Kvadrering av vänsterled och högerled av ekvation
+\eqref{eq:sem2-1} ger att
+\[
+2x + 3 = \left(2 - \sqrt{x-2}\right)^2 = 4 - 4\sqrt{x-2} + (x-2) = 2 + x - 4\sqrt{x-2},
+\]
+som är ekvivalent mped
+\[
+x + 1 = -4\sqrt{x-1}.
+\]
+Observera att vänsterledet är positivt när \(2 \leq x \leq 6\), medans högerledet alltid
+kommer vara negativt vilket betyder att ekvationen saknar lösning.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgbc2c3ea" class="outline-2">
+<h2 id="orgbc2c3ea"><span class="section-number-2">3.</span> Seminarium 7</h2>
+<div class="outline-text-2" id="text-3">
+</div>
+<div id="outline-container-orge0c1413" class="outline-3">
+<h3 id="orge0c1413"><span class="section-number-3">3.1.</span> Problem</h3>
+<div class="outline-text-3" id="text-3-1">
 <p>
 För varje reell paramter \(a\), bestäm antalet lösningar till ekvationssystemet
 </p>
@@ -248,9 +337,9 @@ För varje reell paramter \(a\), bestäm antalet lösningar till ekvationssystem
 \end{equation*}
 </div>
 </div>
-<div id="outline-container-orga97389c" class="outline-3">
-<h3 id="orga97389c"><span class="section-number-3">1.2.</span> Lösning</h3>
-<div class="outline-text-3" id="text-1-2">
+<div id="outline-container-org06fa746" class="outline-3">
+<h3 id="org06fa746"><span class="section-number-3">3.2.</span> Lösning</h3>
+<div class="outline-text-3" id="text-3-2">
 <p>
 För att bestämma om ekvationssystemet har en, oändligt många eller inga lösningar
 för något \(a \in \Re\) använder vi oss ut av Gausselimination och variabelsubstitutionen
@@ -321,13 +410,13 @@ och en lösning för resterande \(a \in \Re\).
 </div>
 </div>
 </div>
-<div id="outline-container-orgdf528bc" class="outline-2">
-<h2 id="orgdf528bc"><span class="section-number-2">2.</span> Seminarium 8</h2>
-<div class="outline-text-2" id="text-2">
+<div id="outline-container-org2645704" class="outline-2">
+<h2 id="org2645704"><span class="section-number-2">4.</span> Seminarium 8</h2>
+<div class="outline-text-2" id="text-4">
 </div>
-<div id="outline-container-orgd62d9db" class="outline-3">
-<h3 id="orgd62d9db"><span class="section-number-3">2.1.</span> Problem</h3>
-<div class="outline-text-3" id="text-2-1">
+<div id="outline-container-org67ba72b" class="outline-3">
+<h3 id="org67ba72b"><span class="section-number-3">4.1.</span> Problem</h3>
+<div class="outline-text-3" id="text-4-1">
 <p>
 Bestäm största och minsta värde för funktionen
 \[
@@ -337,9 +426,9 @@ på området \(D = \{(x,y): 0 \le x \le \pi , 0 \le y \le \pi \}\).
 </p>
 </div>
 </div>
-<div id="outline-container-orgc0511b0" class="outline-3">
-<h3 id="orgc0511b0"><span class="section-number-3">2.2.</span> Lösning</h3>
-<div class="outline-text-3" id="text-2-2">
+<div id="outline-container-org17971c2" class="outline-3">
+<h3 id="org17971c2"><span class="section-number-3">4.2.</span> Lösning</h3>
+<div class="outline-text-3" id="text-4-2">
 <p>
 Funktionen \(f\) är kontinuerlig och definierad på den kompakta mängden \(D\) och
 antar därför ett största/minsta värde antingen i inre stationära punkter, punkter där
@@ -384,7 +473,7 @@ Sammanfattningsvis har \(f\) största värde \(f(0,\frac{\pi}{2}) = 1\) och mins
 </div>
 </div>
 <div id="postamble" class="status">
-<p class="date">Created: 2026-12-03 Thu 12:36</p>
+<p class="date">Created: 2026-12-03 Thu 14:36</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

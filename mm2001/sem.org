@@ -1,5 +1,63 @@
 #+TITLE: All Seminars
+#+STARTUP: overview latexpreview
 #+OPTIONS: toc:nil
+* Seminarium 1
+** Problem
+Om $n$ är ett heltal sådant att $3 \mid n$, då är $9$ en delare till $(4n+3)^2$.
+** Lösning
+Att $3$ delar $n$ och $9$ delar $(4n+3)^2$ betyder enlight sats 5.2 (ALG) att det
+existerar några heltal $a, b$ sådanna att
+\[
+n = a \cdot 3
+\]
+och
+\[
+(4n+3)^2 = b \cdot 9.
+\]
+Vilket ger att
+\[
+(4n+3)^2 = (4(a \cdot 3) + 3)^2 = (12a+3)^2 = (3(3a+1))^2 = 9(3a+1)^2.
+\]
+Vi ser att det slutgiltliga uttrycket innehåller två faktorer, $9$ och $(3a+1)^2$.
+Eftersom $(3a+1)^2 = c$ för något $c \in \mathbb{Z}$ kan vi skriva att
+\[
+(4n+3)^2 = c \cdot 9.
+\]
+vilket är enligt definition $9 \mid (4n+3)^2$. Beviset är klart.
+
+* Seminarium 2
+** Problem
+Lös rotekvationen $\sqrt{2x+3} + \sqrt{x-2} = 2, \quad x \in \mathbb{R}$.
+
+** Lösning
+Vi betraktar rotekvationen för alla reella $x$. Eftersom termen $\sqrt{2x+3}$ inte är
+definerad för $x \geq -\frac{3}{2}$ och termen $\sqrt{x-2}$ inte är definerad för $x \geq 2$,
+så gäller olikheten $x \geq 2$. Efter addition av $-\sqrt{x-2}$ på bägge sidor får vi
+den ekvivalenta ekvationen
+\begin{equation}
+\label{eq:sem2-1}
+\sqrt{2x+3} = 2 - \sqrt{x-2}.
+\end{equation}
+Notera att vänsterledet är positivt och då måste högerledet också vara positivt,
+detta uppnås när
+\[
+\sqrt{x-2} \leq 2
+\]
+och eftersom $x \geq 2$, följer det efter kvadrering av vänster och högerled att
+\[
+x - 2 \leq 4 \iff x \leq 6.
+\]
+Då måste olikheten $2 \leq x \leq 6$ gälla. Kvadrering av vänsterled och högerled av ekvation
+\eqref{eq:sem2-1} ger att
+\[
+2x + 3 = \left(2 - \sqrt{x-2}\right)^2 = 4 - 4\sqrt{x-2} + (x-2) = 2 + x - 4\sqrt{x-2},
+\]
+som är ekvivalent mped
+\[
+x + 1 = -4\sqrt{x-1}.
+\]
+Observera att vänsterledet är positivt när $2 \leq x \leq 6$, medans högerledet alltid
+kommer vara negativt vilket betyder att ekvationen saknar lösning.
 
 * Seminarium 7
 ** Problem
@@ -113,7 +171,6 @@ h_{2}(t) = f(\pi,t) = -\sin{t}, t \in [0,\pi].
 \]
 Det blir tydligt att $h_{1}$ antar minsta värde $0$ i en av hörnpunkterna och största värde $1$ i punkten $(0,\frac{\pi}{2})$ och att $h_{2}$ antar största värde $0$ i en av hörnpunkterna  och minsta värde $-1$ i punkten $(\pi, \frac{\pi}{2})$.
 Sammanfattningsvis har $f$ största värde $f(0,\frac{\pi}{2}) = 1$ och minsta värde $f(\pi,\frac{\pi}{2}) = -1$.
-
 
 
 
