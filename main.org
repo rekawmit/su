@@ -1,6 +1,7 @@
 #+TITLE: rekawmit
+#+HTML_HEAD: <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
 #+STARTUP: overview latexpreview
-#+OPTIONS: toc:nil num:nil
+#+OPTIONS: toc:nil num:nil html-style:nil html-postamble:nil
 
 * Kurser
 ** MM2001
