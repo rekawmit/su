@@ -1,3 +1,4 @@
+
 #+TITLE: All Seminars
 #+STARTUP: overview latexpreview
 #+OPTIONS: toc:nil
@@ -61,8 +62,6 @@ kommer vara negativt vilket betyder att ekvationen saknar lösning.
 
 #+TITLE: Seminarium 3
 #+AUTHOR: Tim Waker, Grupp 7
-#+SETUPFILE: ../setup.org
-#+INCLUDE: "../macros.org"
 
 * Seminarium 3
 ** Problem
@@ -96,6 +95,54 @@ så att
 &= \lim_{t \to 1} \frac{(t - 1)(t + 1)(t^2 + 1)}{(t - 1)(t^2 + t + 1)} \\
 &= \lim_{t \to 1} \frac{(t + 1)(t^2 + 1)}{(t^2 + t + 1)} = \frac{4}{3}.
 \end{align*}
+* Seminarium 4
+** Problem
+Bestäm alla tangenter till funktionen $f(x) = x^3 - x + 22$ som går igenom punkten $(0, -32)$.
+
+** Lösning
+En tangent kan med hjälp av enpunktsformeln skrivas på formen
+\[
+\frac{y - y_0}{x - x_0} = k
+\]
+där $x - x_0 \neq 0$ som är ekvivalent med
+\[
+y = y_0 + k(x - x_0).
+\]
+Insättning av punkten $P = (0, -32)$ i enpunktsformeln ger tangentlinjen
+\[
+y = y_0 + k(x - x_0) = -32 + k(x - 0) = -32 + kx.
+\]
+
+Vi söker skärningspunkter mellan tangentlinjen och $f(x)$. Om vi observerar att $k$-värdet för
+tangentlinjen och derivatan för $f(x)$ i skärningspunkten måste vara identiska följer det att
+\[
+y = -32 + kx = -32 + f'(x)x = -32 + (3x^2 - 1)x,
+\]
+där vi använt oss av att
+\[
+f'(x) = 3x^2 - 1.
+\]
+
+Vidare måste tangentlinjen och funktionen dela $y$-koordinat i skärningspunkten som ger att
+\begin{gather*}
+f(x) = y \\
+\Rightarrow x^3 - x + 22 = -32 + (3x^2 - 1)x
+\end{gather*}
+som har lösningen $x = 3$. Funktionens $y$-koordinat i $x = 3$ beräknas till
+\[
+f(3) = 3^3 - 3 + 22 = 46,
+\]
+som då ger skärningspunkten $(3, 46)$. Tangentlinjens $k$-värde beräknas med denna skärningspunkt
+så att
+\begin{gather*}
+y = -32 + kx \\
+\iff k = \frac{y + 32}{x} = \frac{46 + 32}{3} = \frac{78}{3} = 26,
+\end{gather*}
+som slutligen ger tangentlinjen
+\[
+y = -32 + 26x.
+\]
+
 * Seminarium 7
 ** Problem
 För varje reell paramter $a$, bestäm antalet lösningar till ekvationssystemet
