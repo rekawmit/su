@@ -1,4 +1,4 @@
-#+TITLE: rekawmit
+#+TITLE: webiste
 #+HTML_HEAD: <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
 #+STARTUP: overview latexpreview
 #+OPTIONS: toc:nil num:nil html-style:nil html-postamble:nil
@@ -44,7 +44,6 @@ Solve the equation:
 \[
 \sqrt{3} \sin{2x} - \cos{2x} = \sqrt{3}.
 \]
-
 
 ** Answer
 \[

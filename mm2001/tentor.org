@@ -1,0 +1,1998 @@
+#+TITLE: MM2001 – Analysis part 1, exam problems
+#+OPTIONS: toc:nil
+#+LATEX_CLASS: article
+#+LATEX_CLASS_OPTIONS: [letterpaper]
+#+STARTUP: overview latexpreview
+
+
+* Problem_1                                       :mm2001:drill:exam_problem:
+:PROPERTIES: 
+:ID: some_id here
+:SOURCE:    MM2001 Exam 2024-10-28, problem 1
+:REFERENCE: ref_to thorrem 4.2
+:END:
+Determine whether the following limits exist, and if so compute them using the methods
+from the course (in particular, without using l'Hôpital's rule).
+
+(a) $\displaystyle\lim_{x \to \infty} \sqrt{x^2 + x + 1} - \sqrt{x^2 + 2}$
+
+(b) $\displaystyle\lim_{x \to 0} \frac{\sin(7x)}{\ln(x + 1)}$ (3 p)
+
+** Hint
+
+** Solution
+(a) Multiply by the conjugate expression, then divide numerator and denominator by the
+dominant term in the denominator, $x = \sqrt{x^2}$ (valid since $x > 0$):
+\[
+\sqrt{x^2 + x + 1} - \sqrt{x^2 + 2}
+= \frac{x^2 + x + 1 - (x^2 + 2)}{\sqrt{x^2 + x + 1} + \sqrt{x^2 + 2}}
+= \frac{1 - \frac{1}{x}}{\sqrt{1 + \frac{1}{x} + \frac{1}{x^2}} + \sqrt{1 + \frac{2}{x^2}}}
+\to \frac{1}{1 + 1} = \frac{1}{2}
+\]
+as $x \to \infty$, since $\frac{1}{x}, \frac{1}{x^2}, \frac{2}{x^2} \to 0$.
+
+(b) Using the standard limits $\frac{\sin t}{t} \to 1$ and $\frac{\ln(1+x)}{x} \to 1$
+together with the product and quotient rules for limits:
+\[
+\lim_{x \to 0} \frac{\sin 7x}{\ln(x+1)}
+= \lim_{x \to 0} \frac{\sin 7x}{7x} \cdot \frac{x}{\ln(x+1)} \cdot 7 = 1 \cdot 1 \cdot 7 = 7.
+\]
+
+** Answer
+(a) $\displaystyle\lim_{x \to \infty} \sqrt{x^2 + x + 1} - \sqrt{x^2 + 2} = \frac{1}{2}$
+
+(b) $\displaystyle\lim_{x \to 0} \frac{\sin 7x}{\ln(x+1)} = 7$
+
+* Problem_2                                       :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2024-10-28, problem 2
+:REFERENCE:
+:END:
+(a) Let
+\[
+g(x) = x\ln(x), \quad x > 0.
+\]
+Investigate the behaviour of the function and sketch the graph of $g$. In particular, state
+all local extreme points and an interval where $g$ is decreasing.
+
+/Remark: Your investigation and sketch should also clearly show what happens at the boundary
+of the domain. Convexity and asymptotes need not be investigated./ (5 p)
+
+(b) Based on your results in (a) (without further computations), sketch the graph of
+\[
+h(x) = |x|\ln(|x|), \quad x \neq 0.
+\]
+(1 p)
+
+** Hint
+
+** Solution
+(a) The derivative is
+\[
+g'(x) = \ln x + x \cdot \frac{1}{x} = \ln x + 1,
+\]
+and
+\[
+g'(x) = 0 \iff \ln x + 1 = 0 \iff \ln x = -1 \iff x = e^{-1}.
+\]
+Sign table:
+
+| $x$     | $(0, e^{-1})$ | $e^{-1}$          | $(e^{-1}, \infty)$ |
+|---------+---------------+-------------------+--------------------|
+| $g'(x)$ | $-$           | $0$               | $+$                |
+| $g(x)$  | decreasing    | $-\tfrac{1}{e}$   | increasing         |
+
+with $g(e^{-1}) = e^{-1} \cdot (-1) = -\frac{1}{e}$.
+
+Boundary behaviour:
+\[
+\lim_{x \to 0^+} x\ln x = 0 \quad \text{(standard limit)}, \qquad
+\lim_{x \to \infty} x\ln x = \infty.
+\]
+Note also that $g'(x) \to -\infty$ as $x \to 0^+$, so the graph leaves the (open) endpoint
+$(0, 0)$ vertically.
+
+Sketch: the graph starts at the open point $(0,0)$, decreases to the minimum
+$\left(\frac{1}{e}, -\frac{1}{e}\right)$, crosses the $x$-axis at $x = 1$, and then increases
+towards $\infty$.
+
+(b) We observe that $h(-x) = h(x)$, i.e. $h$ is even, and $h(x) = g(x)$ for $x > 0$. So the
+graph of $h$ is the graph of $g$ for $x > 0$ together with its mirror image in the $y$-axis:
+two minima at $x = \pm\frac{1}{e}$ with value $-\frac{1}{e}$, zeros at $x = \pm 1$, and an
+open point at the origin.
+
+** Answer
+(a) $x = \frac{1}{e}$ is a local minimum point (with value $-\frac{1}{e}$); there is no local
+maximum point. $g$ is (strictly) decreasing on $\left]0, \frac{1}{e}\right]$.
+
+(b) $h$ is even and coincides with $g$ for $x > 0$; its graph is that of $g$ mirrored in the
+$y$-axis.
+
+* Problem_3                                       :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2024-10-28, problem 3
+:REFERENCE:
+:END:
+Consider the function
+\[
+f(x) = \arctan\left(\frac{1+x}{1-x}\right) + \arctan\left(\frac{1-x}{1+x}\right).
+\]
+(a) Compute the derivative $f'$. (3 p)
+
+(b) (3 p)
+  1. State the largest possible domain of $f$.
+  2. Is $f$ even, odd or neither? Justification required.
+  3. Compute $\displaystyle\lim_{x \to \infty} f(x)$.
+  4. Sketch the graph of $f$.
+
+** Hint
+
+** Solution
+(a) By the chain rule and the quotient rule,
+\[
+f'(x) = \frac{1}{1 + \left(\frac{1+x}{1-x}\right)^2} \cdot \frac{1 \cdot (1-x) - (1+x)(-1)}{(1-x)^2}
++ \frac{1}{1 + \left(\frac{1-x}{1+x}\right)^2} \cdot \frac{-1 \cdot (1+x) - (1-x) \cdot 1}{(1+x)^2}
+\]
+\[
+= \frac{2}{(1-x)^2 + (1+x)^2} + \frac{-2}{(1+x)^2 + (1-x)^2} = 0.
+\]
+
+(b)
+1. $f$ is defined when $x \neq \pm 1$, i.e. $D_f = \{x \in \mathbb{R} : x \neq 1, x \neq -1\}$.
+2. We have
+   \[
+   f(-x) = \arctan\frac{1 + (-x)}{1 - (-x)} + \arctan\frac{1 - (-x)}{1 + (-x)}
+   = \arctan\frac{1-x}{1+x} + \arctan\frac{1+x}{1-x} = f(x),
+   \]
+   so $f$ is even.
+3. Since $\frac{1+x}{1-x} = \frac{\frac{1}{x} + 1}{\frac{1}{x} - 1} \to -1$ and similarly
+   $\frac{1-x}{1+x} \to -1$ as $x \to \infty$, and $\arctan$ is continuous,
+   \[
+   \lim_{x \to \infty} f(x) = 2\arctan(-1) = -2 \cdot \frac{\pi}{4} = -\frac{\pi}{2}.
+   \]
+4. $f'(x) = 0$ for $x \neq \pm 1$, so $f$ is constant on each subinterval of the domain.
+   Since $f(0) = 2\arctan 1 = \frac{\pi}{2}$, by (iii) and since $f$ is even:
+
+   | $x$    | $(-\infty, -1)$   | $(-1, 1)$       | $(1, \infty)$     |
+   |--------+-------------------+-----------------+-------------------|
+   | $f(x)$ | $-\tfrac{\pi}{2}$ | $\tfrac{\pi}{2}$ | $-\tfrac{\pi}{2}$ |
+
+   Sketch: three horizontal line segments, at height $-\frac{\pi}{2}$ for $x < -1$, at height
+   $\frac{\pi}{2}$ for $-1 < x < 1$, and at height $-\frac{\pi}{2}$ for $x > 1$, with open
+   endpoints at $x = \pm 1$.
+
+** Answer
+(a) $f'(x) = 0$
+
+(b) (i) $D_f = \mathbb{R} \setminus \{-1, 1\}$. (ii) $f$ is even.
+(iii) $\displaystyle\lim_{x \to \infty} f(x) = -\frac{\pi}{2}$.
+(iv) $f = \frac{\pi}{2}$ on $(-1, 1)$ and $f = -\frac{\pi}{2}$ for $|x| > 1$.
+
+* Problem_4                                       :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2024-10-28, problem 4
+:REFERENCE:
+:END:
+(a) Find $\displaystyle\int \frac{\sin(2x)}{\sin^5(x)}\,dx$. (3 p)
+
+(b) Determine whether the improper integral $\displaystyle\int_0^\infty (x^2 + 3x)e^{-x}\,dx$
+is convergent or divergent, and if convergent find its value. (3 p)
+
+** Hint
+
+** Solution
+(a) Using $\sin 2x = 2\sin x\cos x$ and $\int (f(x))^\alpha f'(x)\,dx = \frac{1}{\alpha+1}(f(x))^{\alpha+1} + C$:
+\[
+\int \frac{\sin 2x}{\sin^5 x}\,dx = \int \frac{2\sin x\cos x}{\sin^5 x}\,dx
+= 2\int \frac{\cos x}{\sin^4 x}\,dx = 2 \cdot \frac{1}{-3} \cdot \frac{1}{\sin^3 x} + C.
+\]
+
+(b) We first find a primitive function, using integration by parts twice:
+\begin{align*}
+\int (x^2 + 3x)e^{-x}\,dx
+&= (x^2 + 3x)(-e^{-x}) - \int -(2x + 3)e^{-x}\,dx \\
+&= e^{-x}(-x^2 - 3x) + (-e^{-x})(2x + 3) - \int (-e^{-x}) \cdot 2\,dx \\
+&= e^{-x}(-x^2 - 3x - 2x - 3 - 2) \\
+&= e^{-x}(-x^2 - 5x - 5).
+\end{align*}
+The improper integral is then
+\begin{align*}
+\int_0^\infty (x^2 + 3x)e^{-x}\,dx
+&= \lim_{B \to \infty} \left[e^{-x}(-x^2 - 5x - 5)\right]_0^B \\
+&= \lim_{B \to \infty} e^{-B}(-B^2 - 5B - 5) - e^0 \cdot (-5) = 0 + 5 = 5,
+\end{align*}
+where $e^{-B}(-B^2 - 5B - 5) \to 0$ is a standard limit.
+
+** Answer
+(a) $\displaystyle\int \frac{\sin 2x}{\sin^5 x}\,dx = -\frac{2}{3\sin^3 x} + C$
+
+(b) The integral is convergent and $\displaystyle\int_0^\infty (x^2 + 3x)e^{-x}\,dx = 5$.
+
+* Problem_5                                       :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2024-10-28, problem 5
+:REFERENCE:
+:END:
+(a) Show, using the definition of the derivative: if a function $f$ is differentiable, then
+the function $g(x) = (f(x))^2$ is also differentiable and $g'(x) = 2f(x)f'(x)$. (3 p)
+
+(b) For each of the following statements, decide whether it is true or not. Only justified
+answers can give points! (3 p)
+  1. For every local extreme point $x = a$ of a function $h$, we have $h'(a) = 0$.
+  2. If $h$ has a primitive function $H$ that is non-negative, i.e. $H(x) \geq 0$ for all $x$
+     in the interval of definition, then $h$ is increasing.
+
+** Hint
+
+** Solution
+(a) We want to show that $g$ is differentiable at $x$. Using the conjugate rule,
+\[
+\frac{g(x+h) - g(x)}{h} = \frac{(f(x+h))^2 - (f(x))^2}{h}
+= \frac{f(x+h) - f(x)}{h} \cdot \bigl(f(x+h) + f(x)\bigr)
+\to f'(x) \cdot \bigl(f(x) + f(x)\bigr)
+\]
+as $h \to 0$, since $\frac{f(x+h) - f(x)}{h} \to f'(x)$ because $f$ is differentiable, and
+$f(x+h) \to f(x)$ because $f$ is continuous (since it is differentiable). We have thus shown
+\[
+\lim_{h \to 0} \frac{g(x+h) - g(x)}{h} = f'(x) \cdot 2f(x),
+\]
+i.e. $g$ is differentiable with derivative $g' = 2ff'$.
+
+(b)
+1. False. Local extreme points can also occur at the boundary of the domain, or at points
+   where $h$ is not differentiable. (E.g. a "tent" function with a corner at its maximum, or a
+   function on $[a, b]$ with its maximum at the endpoint $b$.)
+2. False. For example $h(x) = \frac{1}{x}$, $x \geq 1$, has the primitive function
+   $H(x) = \ln x \geq 0$ for $x \geq 1$, but $h$ is decreasing.
+
+** Answer
+(a) $g' = 2ff'$ (proof above).
+
+(b) (i) False. (ii) False.
+
+* Problem_6                                       :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2024-12-11, problem 1
+:REFERENCE:
+:END:
+Determine whether the following limits exist, and if so compute them using the methods
+from the course (in particular, without using l'Hôpital's rule).
+
+(a) $\displaystyle\lim_{x \to 0} \frac{e^{2x} - e^x}{x}$ (2 p)
+
+(b) $\displaystyle\lim_{x \to \infty} \bigl(\sin^4(x) - \cos(x)\bigr) \cdot e^{-x^3}$ (2 p)
+
+(c) $\displaystyle\lim_{x \to 0} \frac{x}{1 - \cos(2x)}$ (2 p)
+
+** Hint
+
+** Solution
+(a) Factor out $e^x$:
+\[
+\frac{e^{2x} - e^x}{x} = e^x \cdot \frac{e^x - 1}{x} \to e^0 \cdot 1 = 1
+\]
+as $x \to 0$, since $e^x \to e^0$ by continuity and $\frac{e^x - 1}{x} \to 1$ is a standard limit.
+
+(b) The factor $\sin^4 x - \cos x$ is bounded, and $e^{-x^3} \to 0$ since $-x^3 \to -\infty$.
+Hence
+\[
+\bigl(\sin^4 x - \cos x\bigr) \cdot e^{-x^3} \to 0 \quad \text{as } x \to \infty.
+\]
+
+(c) Using $\cos 2x = \cos^2 x - \sin^2 x$:
+\[
+\frac{x}{1 - \cos 2x} = \frac{x}{1 - (\cos^2 x - \sin^2 x)} = \frac{x}{2\sin^2 x}
+= \frac{1}{2} \cdot \frac{x}{\sin x} \cdot \frac{1}{\sin x},
+\]
+where $\frac{x}{\sin x} \to 1$. But
+\[
+\lim_{x \to 0^+} \frac{1}{\sin x} = +\infty, \qquad \lim_{x \to 0^-} \frac{1}{\sin x} = -\infty,
+\]
+so the limit does not exist.
+
+** Answer
+(a) $1$
+
+(b) $0$
+
+(c) The limit does not exist.
+
+* Problem_7                                       :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2024-12-11, problem 2
+:REFERENCE:
+:END:
+(a) Investigate the behaviour of the following function and sketch its graph:
+\[
+g(x) = (x^2 - 3)e^x.
+\]
+In particular, state all local and global extreme points.
+
+/Remark: Convexity and asymptotes need not be investigated./ (5 p)
+
+(b) Give a domain $D_f$ such that the function $f : D_f \to \mathbb{R}$, where
+$f(x) = (x^2 - 3)e^x$, has a range $V_f$ that contains only negative numbers. (1 p)
+
+** Hint
+
+** Solution
+(a) $g$ is differentiable on all of $\mathbb{R}$ and has no symmetries. We have
+\[
+g'(x) = (2x + x^2 - 3)e^x = (x + 3)(x - 1)e^x.
+\]
+Sign table:
+
+| $x$     | $(-\infty, -3)$ | $-3$             | $(-3, 1)$  | $1$     | $(1, \infty)$ |
+|---------+-----------------+------------------+------------+---------+---------------|
+| $g'(x)$ | $+$             | $0$              | $-$        | $0$     | $+$           |
+| $g(x)$  | increasing      | $\tfrac{6}{e^3}$ | decreasing | $-2e$   | increasing    |
+
+with $g(-3) = \frac{6}{e^3}$ and $g(1) = -2e$.
+
+Boundary behaviour:
+\[
+\lim_{x \to -\infty} (x^2 - 3)e^x = 0
+\]
+by the standard limit $\frac{a^x}{x^k} \to \infty$ as $x \to \infty$ for $a > 1$, and
+\[
+\lim_{x \to +\infty} (x^2 - 3)e^x = +\infty
+\]
+since both factors tend to $+\infty$.
+
+Sketch (not to scale): the graph comes from $0$ (from above) as $x \to -\infty$, rises to the
+local maximum $\left(-3, \frac{6}{e^3}\right)$, decreases through the zero $x = -\sqrt{3}$ to the
+minimum $(1, -2e)$, then increases through the zero $x = \sqrt{3}$ towards $+\infty$.
+
+(b) For example $D_f = [-1, 1]$, since $f(x) = (x^2 - 3)e^x < 0$ for $-1 \leq x \leq 1$.
+Every subset of $\left]-\sqrt{3}, \sqrt{3}\right[$ works as an example.
+
+** Answer
+(a) $x = 1$ is a global minimum point, $x = -3$ is a local maximum point, and there is no
+global maximum point.
+
+(b) For example $D_f = [-1, 1]$ (any subset of $\left]-\sqrt{3}, \sqrt{3}\right[$).
+
+* Problem_8                                       :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2024-12-11, problem 3
+:REFERENCE:
+:END:
+(a) Find all vertical asymptotes of the function
+\[
+f(x) = \frac{1}{x^2 + x}e^{-1/x^2}.
+\]
+(3 p)
+
+(b) Find all oblique asymptotes of the function
+\[
+g(x) = \sqrt{4x^2 - 1}.
+\]
+(3 p)
+
+** Hint
+
+** Solution
+(a) Candidates for vertical asymptotes are the zeros of the denominator:
+\[
+x^2 + x = 0 \iff x(x + 1) = 0 \iff x = 0 \text{ or } x = -1.
+\]
+
+$x = -1$:
+\[
+\lim_{x \to -1^+} \frac{1}{x+1} \cdot \frac{1}{x}e^{-1/x^2} = -\infty,
+\]
+since $\frac{1}{x+1} \to +\infty$, $\frac{1}{x} \to -1$ and $e^{-1/x^2} \to e^{-1}$. So $x = -1$
+is an asymptote. (Similarly the limit from the left is $+\infty$, but this is not needed for the
+conclusion.)
+
+$x = 0$: substituting $x = \frac{1}{t}$,
+\[
+\lim_{x \to 0^+} \frac{1}{x^2 + x}e^{-1/x^2}
+= \lim_{t \to +\infty} \frac{1}{\frac{1}{t^2} + \frac{1}{t}}e^{-t^2}
+= \lim_{t \to \infty} \frac{t^2}{e^{t^2}} \cdot \frac{1}{1 + t} = 0,
+\]
+since both factors tend to $0$. So $x = 0$ is not an asymptote.
+
+(b) For $x \to +\infty$ (where $x > 0$, so $x = \sqrt{x^2}$):
+\[
+\lim_{x \to \infty} \frac{g(x)}{x} = \lim_{x \to \infty} \frac{\sqrt{4x^2 - 1}}{x}
+= \lim_{x \to \infty} \sqrt{\frac{4x^2 - 1}{x^2}} = \lim_{x \to \infty} \sqrt{4 - \frac{1}{x^2}} = 2,
+\]
+\[
+\lim_{x \to \infty} g(x) - 2x = \lim_{x \to \infty} \sqrt{4x^2 - 1} - 2x
+= \lim_{x \to \infty} \frac{4x^2 - 1 - (2x)^2}{\sqrt{4x^2 - 1} + 2x} = 0.
+\]
+So $y = 2x$ is an asymptote as $x \to +\infty$.
+
+For $x \to -\infty$ (where $x < 0$, so $x = -\sqrt{x^2}$):
+\[
+\frac{\sqrt{4x^2 - 1}}{x} = -\sqrt{\frac{4x^2 - 1}{x^2}} \to -2,
+\]
+\[
+\sqrt{4x^2 - 1} - (-2x) = \frac{4x^2 - 1 - (2x)^2}{\sqrt{4x^2 - 1} - 2x} \to 0,
+\]
+since the denominator tends to $+\infty$.
+
+** Answer
+(a) $x = -1$ (and $x = 0$ is not an asymptote).
+
+(b) $y = 2x$ as $x \to +\infty$ and $y = -2x$ as $x \to -\infty$.
+
+* Problem_9                                       :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2024-12-11, problem 4
+:REFERENCE:
+:END:
+(a) Find $\displaystyle\int (e^{2x} - e^{3x})\sin(e^x)\,dx$. (3 p)
+
+(b) Compute $\displaystyle\int_1^4 \frac{3x^2 + \frac{1}{2\sqrt{x}}}{x^3 + \sqrt{x} + 2}\,dx$. (3 p)
+
+/Remark: There is a reason the integrand has not been simplified!/
+
+** Hint
+
+** Solution
+(a) Substitute $e^x = t \iff x = \ln t$, $dx = \frac{1}{t}\,dt$:
+\[
+\int (e^{2x} - e^{3x})\sin(e^x)\,dx = \int (t^2 - t^3)\sin t \cdot \frac{dt}{t}
+= \int (t - t^2)\sin t\,dt.
+\]
+Integrating by parts twice:
+\begin{align*}
+\int (t - t^2)\sin t\,dt
+&= (t - t^2)(-\cos t) - \int (1 - 2t)(-\cos t)\,dt \\
+&= (t^2 - t)\cos t + (1 - 2t)\sin t - \int (-2)\sin t\,dt \\
+&= (t^2 - t)\cos t + (1 - 2t)\sin t - 2\cos t + C \\
+&= (e^{2x} - e^x - 2)\cos(e^x) + (1 - 2e^x)\sin(e^x) + C.
+\end{align*}
+
+(b) The numerator is the derivative of the denominator, so using
+$\int \frac{f'(x)}{f(x)}\,dx = \ln|f(x)| + C$:
+\[
+\int_1^4 \frac{3x^2 + \frac{1}{2\sqrt{x}}}{x^3 + \sqrt{x} + 2}\,dx
+= \Bigl[\ln\left|x^3 + \sqrt{x} + 2\right|\Bigr]_1^4
+= \ln(64 + 2 + 2) - \ln 4 = \ln\frac{68}{4} = \ln 17.
+\]
+
+** Answer
+(a) $(e^{2x} - e^x - 2)\cos(e^x) + (1 - 2e^x)\sin(e^x) + C$
+
+(b) $\ln 17$
+
+* Problem_10                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2024-12-11, problem 5
+:REFERENCE:
+:END:
+(a) Show, using the definition of the derivative: if a function $f$ is differentiable and
+$f(x) \neq 0$, then the function $g(x) = \frac{1}{f(x)}$ is also differentiable and
+$g'(x) = -\frac{f'(x)}{(f(x))^2}$. (3 p)
+
+(b) In this question, examples are asked for. The examples may be given by sketching the
+graph of a function! (3 p)
+  1. Give an example of a function that is increasing on the interval $[-1, 1]$ and decreasing
+     on the interval $[1, 3]$.
+  2. Give an example of a function that is injective and has a local maximum point at $x = 3$.
+
+** Hint
+
+** Solution
+(a) We have
+\[
+\frac{g(x+h) - g(x)}{h} = \frac{\frac{1}{f(x+h)} - \frac{1}{f(x)}}{h}
+= \frac{f(x) - f(x+h)}{h \cdot f(x+h)f(x)}
+= -\frac{f(x+h) - f(x)}{h} \cdot \frac{1}{f(x+h)f(x)}
+\to -f'(x) \cdot \frac{1}{(f(x))^2}
+\]
+as $h \to 0$, since $\frac{f(x+h) - f(x)}{h} \to f'(x)$ by the definition of the derivative,
+and $f(x+h) \to f(x)$ since $f$ is differentiable and therefore continuous.
+
+Hence $\displaystyle\lim_{h \to 0} \frac{g(x+h) - g(x)}{h}$ exists, and therefore $g$ is
+differentiable with
+\[
+g'(x) = -f'(x) \cdot \frac{1}{(f(x))^2}.
+\]
+
+(b)
+1. For example, a function that increases from $x = -1$ to a peak at $x = 1$ and then
+   decreases on $[1, 3]$. Other possibilities: a function that increases on $[-1, 1)$ and then
+   jumps up at $x = 1$ to a value from which it decreases on $[1, 3]$; or a constant function
+   (which is both increasing and decreasing in the non-strict sense).
+2. For example, a strictly increasing function defined on an interval ending at $x = 3$ (with
+   $3$ included), so the maximum is at the endpoint. Alternatively, a strictly increasing
+   function on $(-\infty, 3]$ that continues for $x > 3$ with values below all its earlier
+   values (a jump down at $x = 3$), still injective.
+
+** Answer
+(a) $g'(x) = -\frac{f'(x)}{(f(x))^2}$ (proof above).
+
+(b) See the examples in the solution, e.g. (i) a "hill" with its top at $x = 1$; (ii) a strictly
+increasing function whose domain ends at $x = 3$.
+
+* Problem_11                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-03-20, problem 1
+:REFERENCE:
+:END:
+Compute, using the methods of the course, the limits
+
+(a) $\displaystyle\lim_{x \to \infty} \frac{e^{2x} - 2x^2e^x}{3e^x + 4\sqrt{1 + e^{4x}}}$ (3 p)
+
+(b) $\displaystyle\lim_{x \to \infty} \left(\frac{x + 4}{x + 1}\right)^{2x}$ (3 p)
+
+** Hint
+
+** Solution
+(a) Factoring out and cancelling the dominant term $e^{2x}$, we get
+\[
+\lim_{x \to \infty} \frac{e^{2x} - 2x^2e^x}{3e^x + 4\sqrt{1 + e^{4x}}}
+= \lim_{x \to \infty} \frac{1 - \frac{2x^2}{e^x}}{\frac{3}{e^x} + 4\sqrt{e^{-4x} + 1}}
+= \frac{1 - 0}{0 + 4\sqrt{0 + 1}} = \frac{1}{4}.
+\]
+
+(b) With the substitution $t = x + 1$ we get
+\[
+\lim_{x \to \infty} \left(\frac{x + 4}{x + 1}\right)^{2x}
+= \lim_{t \to \infty} \left(\frac{t + 3}{t}\right)^{2(t-1)}
+= \lim_{t \to \infty} \left(1 + \frac{3}{t}\right)^{2t - 2},
+\]
+and with the substitution $s = t/3$ and the standard limit for $e$ we further get
+\[
+\lim_{t \to \infty} \left(1 + \frac{3}{t}\right)^{2t - 2}
+= \lim_{s \to \infty} \left(\left(1 + \frac{1}{s}\right)^s\right)^6 \left(1 + \frac{1}{s}\right)^{-2}
+= e^6 \cdot 1^{-2} = e^6.
+\]
+
+** Answer
+(a) $\frac{1}{4}$
+
+(b) $e^6$
+
+* Problem_12                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-03-20, problem 2
+:REFERENCE:
+:END:
+Investigate local and global extreme values as well as asymptotes of the function
+\[
+f(x) = \frac{(x - 1)^2}{|x + 1| + 1},
+\]
+and sketch the graph. Convexity need not be investigated. (6 p)
+
+** Hint
+
+** Solution
+The function is defined and continuous for all $x \in \mathbb{R}$, so there are no vertical
+asymptotes. After polynomial division,
+\[
+f(x) =
+\begin{cases}
+\dfrac{x^2 - 2x + 1}{(x+1) + 1}, & x + 1 \geq 0 \\[2ex]
+\dfrac{x^2 - 2x + 1}{-(x+1) + 1}, & x + 1 < 0
+\end{cases}
+=
+\begin{cases}
+x - 4 + \dfrac{9}{x + 2}, & x \geq -1 \\[2ex]
+-x + 2 - \dfrac{1}{x}, & x < -1
+\end{cases}
+\]
+Hence $\displaystyle\lim_{x \to \infty} \bigl(f(x) - (x - 4)\bigr) = \lim_{x \to \infty} \frac{9}{x + 2} = 0$,
+so $y = x - 4$ is an oblique asymptote, and similarly
+$\displaystyle\lim_{x \to -\infty} \bigl(f(x) - (-x + 2)\bigr) = \lim_{x \to -\infty} \frac{-1}{x} = 0$,
+so $y = 2 - x$ is also an oblique asymptote.
+
+The derivative is
+\[
+f'(x) =
+\begin{cases}
+1 - \dfrac{9}{(x+2)^2}, & x > -1 \\[2ex]
+-1 + \dfrac{1}{x^2}, & x < -1
+\end{cases}
+\]
+so the equation $f'(x) = 0$ has no solutions for $x < -1$, but a unique solution $x = 1$ for
+$x > -1$. Sign table ($f$ is not differentiable at $x = -1$):
+
+| $x$     | $(-\infty, -1)$ | $-1$          | $(-1, 1)$  | $1$ | $(1, \infty)$ |
+|---------+-----------------+---------------+------------+-----+---------------|
+| $f'(x)$ | $-$             | not defined   | $-$        | $0$ | $+$           |
+| $f(x)$  | decreasing      | $4$           | decreasing | $0$ | increasing    |
+
+From this we see that the graph has a global minimum $f(1) = 0$, but no other local extreme
+points.
+
+Sketch: the graph decreases along the asymptote $y = 2 - x$ (from above) down to the corner
+point $(-1, 4)$, continues decreasing steeply to the minimum $(1, 0)$, and then increases,
+approaching the asymptote $y = x - 4$ from above.
+
+** Answer
+Global minimum $f(1) = 0$; no other local extreme points (and no global maximum). Oblique
+asymptotes $y = x - 4$ as $x \to \infty$ and $y = 2 - x$ as $x \to -\infty$; no vertical
+asymptotes.
+
+* Problem_13                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-03-20, problem 3
+:REFERENCE:
+:END:
+(a) Find $\displaystyle\int x \cdot 2^x\,dx$. (3 p)
+
+(b) Compute the integral $\displaystyle\int_{-\pi/2}^{\pi/2} \frac{\cos(x)}{1 + \sin^2(x)}\,dx$. (3 p)
+
+** Hint
+
+** Solution
+(a) Integration by parts gives
+\begin{align*}
+\int x \cdot 2^x\,dx &= \int x \cdot e^{\ln(2)x}\,dx
+= x\frac{e^{\ln(2)x}}{\ln(2)} - \int \frac{e^{\ln(2)x}}{\ln(2)}\,dx \\
+&= x\frac{e^{\ln(2)x}}{\ln(2)} - \frac{e^{\ln(2)x}}{(\ln(2))^2} + C
+= \frac{1}{(\ln(2))^2}\bigl(\ln(2)x - 1\bigr)2^x + C.
+\end{align*}
+
+(b) Substituting $u = \sin(x)$, $du = \cos(x)\,dx$:
+\[
+\int_{-\pi/2}^{\pi/2} \frac{\cos(x)}{1 + \sin^2(x)}\,dx = \int_{-1}^{1} \frac{du}{1 + u^2}
+= \Bigl[\arctan(u)\Bigr]_{-1}^{1} = \frac{\pi}{4} - \left(-\frac{\pi}{4}\right) = \frac{\pi}{2}.
+\]
+
+** Answer
+(a) $\dfrac{(\ln(2)x - 1)2^x}{(\ln 2)^2} + C$
+
+(b) $\dfrac{\pi}{2}$
+
+* Problem_14                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-03-20, problem 4
+:REFERENCE:
+:END:
+(a) Find the inverse of the function $f(x) = \ln(2 - x) + 3$. In particular, state the domain
+and range of the inverse. (3 p)
+
+(b) Find all asymptotes of the graph $y = \arctan\left(\dfrac{x - 1}{x}\right)$. (3 p)
+
+** Hint
+
+** Solution
+(a) For $x < 2$ we have
+\[
+y = f(x) \iff y = \ln(2 - x) + 3 \iff \ln(2 - x) = y - 3
+\iff 2 - x = e^{y-3} \iff x = 2 - e^{y-3}.
+\]
+So $f$ is invertible and $f^{-1}(y) = 2 - e^{y-3}$, i.e. $f^{-1}(x) = 2 - e^{x-3}$. The
+domain of the inverse is $\mathbb{R}$, and its range is the interval $]-\infty, 2[$.
+
+(b) The function is defined and continuous for all $x \neq 0$, which gives only one possible
+vertical asymptote. However,
+\[
+\lim_{x \to 0^+} f(x) = -\frac{\pi}{2}, \qquad \lim_{x \to 0^-} f(x) = \frac{\pi}{2},
+\]
+which shows that $x = 0$ is not an asymptote. Furthermore,
+$\displaystyle\lim_{x \to \pm\infty} f(x) = \arctan(1) = \frac{\pi}{4}$, so $y = \frac{\pi}{4}$
+is the only asymptote of the graph.
+
+** Answer
+(a) $f^{-1}(x) = 2 - e^{x-3}$, with domain $\mathbb{R}$ and range $]-\infty, 2[$.
+
+(b) $y = \frac{\pi}{4}$ (horizontal, as $x \to \pm\infty$) is the only asymptote.
+
+* Problem_15                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-03-20, problem 5
+:REFERENCE:
+:END:
+(a) Give four (simple) examples of limits of the type "$\frac{0}{0}$" which respectively
+  1. $\to 0$,
+  2. $\to \pi$,
+  3. $\to \infty$,
+  4. do not exist (and do not $\to \pm\infty$ either).
+
+It is enough to write down the limits. (2 p)
+
+(b) Consider the function $f(x) = \left(\sqrt{1 + x} - 1\right)\sqrt{|x|}$. Determine, using the
+definition of the derivative, whether $f(x)$ is differentiable at the point $x = 0$. (4 p)
+
+** Hint
+
+** Solution
+(a) For example the limits
+\[
+\text{i. } \lim_{x \to 0} \frac{\sin^2(x)}{x}, \qquad
+\text{ii. } \lim_{x \to 0} \frac{\sin(\pi x)}{x}, \qquad
+\text{iii. } \lim_{x \to 0} \frac{\sin(x)}{x^3}, \qquad
+\text{iv. } \lim_{x \to 0} \frac{|x|}{x}.
+\]
+
+(b) The definition of the derivative gives
+\begin{align*}
+f'(0) &= \lim_{h \to 0} \frac{f(0 + h) - f(0)}{h}
+= \lim_{h \to 0} \frac{\left(\sqrt{1 + h} - 1\right)\sqrt{|h|}}{h} \\
+&= \lim_{h \to 0} \frac{\bigl((1 + h) - 1\bigr)\sqrt{|h|}}{\left(\sqrt{1 + h} + 1\right)h}
+\quad \text{(multiplying by the conjugate)} \\
+&= \lim_{h \to 0} \frac{\sqrt{|h|}}{\sqrt{1 + h} + 1} = \frac{0}{1 + 1} = 0.
+\end{align*}
+The function $f(x)$ is therefore differentiable at the point $x = 0$, and $f'(0) = 0$.
+
+** Answer
+(a) E.g. $\lim\limits_{x \to 0} \frac{\sin^2 x}{x}$, $\lim\limits_{x \to 0} \frac{\sin \pi x}{x}$,
+$\lim\limits_{x \to 0} \frac{\sin x}{x^3}$, $\lim\limits_{x \to 0} \frac{|x|}{x}$.
+
+(b) Yes, $f$ is differentiable at $x = 0$ and $f'(0) = 0$.
+
+* Problem_16                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-05-13, problem 1
+:REFERENCE:
+:END:
+Compute, using the methods of this part of the course (so e.g. not with l'Hôpital's rule), the
+limits
+
+(a) $\displaystyle\lim_{n \to \infty} \left(\sqrt{n^2 + an} - \sqrt{n^2 + b}\right)$, where $a, b$
+are real constants, (3 p)
+
+(b) $\displaystyle\lim_{x \to 0} \frac{\sin(x)\sin(3x)}{x\sin(2x)}$. (3 p)
+
+** Hint
+
+** Solution
+(a) Multiplying by the conjugate expression we get
+\[
+\sqrt{n^2 + an} - \sqrt{n^2 + b}
+= \frac{(n^2 + an) - (n^2 + b)}{\sqrt{n^2 + an} + \sqrt{n^2 + b}}
+= \frac{a - \frac{b}{n}}{\sqrt{1 + a/n} + \sqrt{1 + b/n^2}} \to \frac{a}{2}
+\]
+as $n \to \infty$.
+
+(b) With suitable expansions and the standard limit for sine we get
+\[
+\lim_{x \to 0} \frac{\sin(x)\sin(3x)}{x\sin(2x)}
+= \lim_{x \to 0} \frac{\sin(x)}{x} \cdot \frac{2x}{\sin(2x)} \cdot \frac{\sin(3x)}{3x} \cdot \frac{3}{2}
+= \frac{3}{2}.
+\]
+
+** Answer
+(a) $\dfrac{a}{2}$
+
+(b) $\dfrac{3}{2}$
+
+* Problem_17                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-05-13, problem 2
+:REFERENCE:
+:END:
+(a) Investigate local and global extreme values as well as asymptotes of the function
+\[
+f(x) = (2x - 1)e^{-x^2},
+\]
+and sketch the graph (convexity need not be investigated). (4 p)
+
+(b) Determine, with careful justification, how many inflection points the graph has (the points
+need /not/ be determined). (2 p)
+
+** Hint
+
+** Solution
+(a) The function $f(x) = (2x - 1)e^{-x^2}$ is defined and continuous for all $x \in \mathbb{R}$,
+so there are no vertical asymptotes. However,
+\[
+\lim_{x \to \pm\infty} f(x) = 0,
+\]
+so $y = 0$ is a two-sided horizontal asymptote.
+
+After simplification, $f'(x) = 2(1 - x)(2x + 1)e^{-x^2}$, so the zeros of the derivative are
+$x = 1$ and $x = -\frac{1}{2}$. Sign table:
+
+| $x$     | $(-\infty, -\tfrac{1}{2})$ | $-\tfrac{1}{2}$        | $(-\tfrac{1}{2}, 1)$ | $1$             | $(1, \infty)$ |
+|---------+----------------------------+------------------------+----------------------+-----------------+---------------|
+| $f'(x)$ | $-$                        | $0$                    | $+$                  | $0$             | $-$           |
+| $f(x)$  | decreasing                 | $-2/\sqrt[4]{e}$       | increasing           | $1/e$           | decreasing    |
+
+Sketch: the graph comes from $0$ (from below) as $x \to -\infty$, decreases to the minimum
+$\left(-\frac{1}{2}, -2/\sqrt[4]{e}\right)$, increases through the zero $x = \frac{1}{2}$ to the
+maximum $\left(1, \frac{1}{e}\right)$, then decreases towards $0$ (from above).
+
+The graph thus has a global minimum $f(-1/2) = -2/\sqrt[4]{e}$ and a global maximum
+$f(1) = 1/e$.
+
+(b) We get $f''(x) = 2(4x^3 - 2x^2 - 6x + 1)e^{-x^2}$, which shows that the second derivative
+can have at most 3 zeros. But since
+\[
+f''(-10) < 0, \qquad f''(0) > 0, \qquad f''(1) < 0, \qquad f''(10) > 0,
+\]
+$f''(x)$ changes sign exactly 3 times, so there are exactly 3 inflection points.
+
+** Answer
+(a) Global minimum $f(-1/2) = -2/\sqrt[4]{e}$, global maximum $f(1) = 1/e$; horizontal asymptote
+$y = 0$ as $x \to \pm\infty$, no vertical asymptotes.
+
+(b) 3 inflection points.
+
+* Problem_18                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-05-13, problem 3
+:REFERENCE:
+:END:
+(a) Find $\displaystyle\int_1^e x^2\ln(x)\,dx$. (3 p)
+
+(b) Determine whether the improper integral
+\[
+\int_1^\infty \frac{1}{3x^2 + 1}\,dx
+\]
+is divergent or convergent, and if convergent find its value. (3 p)
+
+** Hint
+
+** Solution
+(a) Integration by parts gives
+\[
+\int_1^e x^2\ln(x)\,dx = \left[\frac{x^3}{3}\ln(x)\right]_1^e - \int_1^e \frac{x^3}{3}\frac{1}{x}\,dx
+= \frac{e^3}{3} - \frac{1}{3}\int_1^e x^2\,dx = \frac{e^3}{3} - \frac{1}{3}\left[\frac{x^3}{3}\right]_1^e
+= \frac{2e^3 + 1}{9}.
+\]
+
+(b) Substituting $u = \sqrt{3}x$, $du = \sqrt{3}\,dx$:
+\[
+\int \frac{1}{1 + 3x^2}\,dx = \frac{1}{\sqrt{3}}\int \frac{1}{1 + u^2}\,du
+= \frac{1}{\sqrt{3}}\arctan(u) + C = \frac{1}{\sqrt{3}}\arctan(\sqrt{3}x) + C,
+\]
+so
+\begin{align*}
+\int_1^\infty \frac{1}{1 + 3x^2}\,dx
+&= \lim_{N \to \infty} \int_1^N \frac{1}{1 + 3x^2}\,dx
+= \lim_{N \to \infty} \left[\frac{1}{\sqrt{3}}\arctan(\sqrt{3}x)\right]_1^N \\
+&= \lim_{N \to \infty} \frac{1}{\sqrt{3}}\left(\arctan(\sqrt{3}N) - \arctan(\sqrt{3})\right)
+= \frac{1}{\sqrt{3}}\left(\frac{\pi}{2} - \frac{\pi}{3}\right) = \frac{\pi}{6\sqrt{3}}.
+\end{align*}
+
+** Answer
+(a) $\dfrac{2e^3 + 1}{9}$
+
+(b) Convergent, with value $\dfrac{\pi}{6\sqrt{3}}$.
+
+* Problem_19                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-05-13, problem 4
+:REFERENCE:
+:END:
+(a) Find the domain of the function $f(x) = \arcsin(1/x)$. (2 p)
+
+(b) Find all asymptotes of the function $f(x) = \dfrac{x^2 + x + 1}{|x|}$. (4 p)
+
+** Hint
+
+** Solution
+(a) The domain of $\arcsin$ is $[-1, 1]$, so $f(x)$ is defined exactly when $|1/x| \leq 1$,
+i.e. when $|x| \geq 1$, so $D_f = \left]-\infty, -1\right] \cup \left[1, \infty\right[$.
+
+(b) The function $f(x)$ is defined and continuous for all $x \neq 0$, so the only possible
+vertical asymptote is $x = 0$. Now $\displaystyle\lim_{x \to 0} f(x) = \infty$, so $x = 0$ is
+indeed an asymptote. Furthermore,
+\[
+f(x) =
+\begin{cases}
+-x - 1 - \frac{1}{x}, & x < 0 \\
+x + 1 + \frac{1}{x}, & x > 0
+\end{cases}
+\]
+so $\displaystyle\lim_{x \to -\infty} \bigl(f(x) - (-x - 1)\bigr) = \lim_{x \to -\infty} \frac{-1}{x} = 0$,
+and $y = -x - 1$ is an asymptote as $x \to -\infty$. In the same way, $y = x + 1$ is an
+asymptote as $x \to \infty$.
+
+** Answer
+(a) $D_f = \left]-\infty, -1\right] \cup \left[1, \infty\right[$
+
+(b) Vertical asymptote $x = 0$; oblique asymptotes $y = -x - 1$ as $x \to -\infty$ and
+$y = x + 1$ as $x \to \infty$.
+
+* Problem_20                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-05-13, problem 5
+:REFERENCE:
+:END:
+(a) Give an example of a strictly increasing and differentiable function $h(x)$ on
+$\mathbb{R}$ that satisfies $h'(1) = 0$. (2 p)
+
+(b) Assume that $f(x)$ is a positive and differentiable function on $\mathbb{R}$. If
+$g(x) = \sqrt{f(x)}$, show using the definition of the derivative that
+\[
+g'(x) = \frac{f'(x)}{2\sqrt{f(x)}}.
+\]
+(4 p)
+
+** Hint
+
+** Solution
+(a) One easily checks that e.g. $h(x) = (x - 1)^3$ satisfies the requirements.
+
+(b) The definition of the derivative, followed by multiplying by the conjugate, gives
+\begin{align*}
+g'(x) &= \lim_{h \to 0} \frac{g(x + h) - g(x)}{h}
+= \lim_{h \to 0} \frac{\sqrt{f(x + h)} - \sqrt{f(x)}}{h} \\
+&= \lim_{h \to 0} \frac{f(x + h) - f(x)}{h\left(\sqrt{f(x + h)} + \sqrt{f(x)}\right)} \\
+&= \lim_{h \to 0} \frac{f(x + h) - f(x)}{h} \cdot \lim_{h \to 0} \frac{1}{\sqrt{f(x + h)} + \sqrt{f(x)}} \\
+&= f'(x)\frac{1}{\sqrt{f(x)} + \sqrt{f(x)}} = \frac{f'(x)}{2\sqrt{f(x)}},
+\end{align*}
+where in the limit we also used that a differentiable function is always continuous.
+
+** Answer
+(a) E.g. $h(x) = (x - 1)^3$.
+
+(b) $g'(x) = \dfrac{f'(x)}{2\sqrt{f(x)}}$ (proof above).
+
+* Problem_21                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-08-15, problem 1
+:REFERENCE:
+:END:
+Compute, using the methods of this part of the course (so e.g. not with l'Hôpital's rule), the
+limits
+
+(a) $\displaystyle\lim_{x \to 1^+} \frac{\sqrt{x^2 + 3} - 2}{|1 - x|}$, (3 p)
+
+(b) $\displaystyle\lim_{x \to 0^+} \bigl(\ln(2x) - \ln(\sin(x))\bigr)$. (3 p)
+
+** Hint
+
+** Solution
+(a) Since $|1 - x| = -(1 - x) = x - 1$ when $x > 1$, multiplying by the conjugate expression
+gives
+\begin{align*}
+\lim_{x \to 1^+} \frac{\sqrt{x^2 + 3} - 2}{|1 - x|}
+&= \lim_{x \to 1^+} \frac{\sqrt{x^2 + 3} - 2}{x - 1}
+= \lim_{x \to 1^+} \frac{(x^2 + 3) - 2^2}{(x - 1)\left(\sqrt{x^2 + 3} + 2\right)} \\
+&= \lim_{x \to 1^+} \frac{x + 1}{\sqrt{x^2 + 3} + 2} = \frac{1}{2}.
+\end{align*}
+
+(b) With the logarithm laws and the standard limit for sine,
+\[
+\lim_{x \to 0^+} \bigl(\ln(2x) - \ln(\sin(x))\bigr)
+= \lim_{x \to 0^+} \ln\left(\frac{2}{\frac{\sin(x)}{x}}\right) = \ln(2).
+\]
+
+** Answer
+(a) $\dfrac{1}{2}$
+
+(b) $\ln 2$
+
+* Problem_22                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-08-15, problem 2
+:REFERENCE:
+:END:
+Investigate local and global extreme values and asymptotes of the function
+\[
+f(x) = \frac{|x + 1|}{\sqrt{x^2 + 1}},
+\]
+and sketch the graph. Convexity need not be investigated. (6 p)
+
+** Hint
+
+** Solution
+The function $f(x) = \frac{|x + 1|}{\sqrt{x^2 + 1}}$ is defined and continuous for all
+$x \in \mathbb{R}$, so there are no vertical asymptotes. However,
+\[
+\lim_{x \to \pm\infty} f(x) = 1,
+\]
+so $y = 1$ is a two-sided horizontal asymptote. After simplification,
+\[
+f'(x) =
+\begin{cases}
+\dfrac{x - 1}{(x^2 + 1)^{3/2}}, & x < -1, \\[2ex]
+\dfrac{1 - x}{(x^2 + 1)^{3/2}}, & x > -1,
+\end{cases}
+\]
+so the only zero of the derivative is $x = 1$. Sign table ($f$ is not differentiable at
+$x = -1$):
+
+| $x$     | $(-\infty, -1)$ | $-1$        | $(-1, 1)$  | $1$        | $(1, \infty)$ |
+|---------+-----------------+-------------+------------+------------+---------------|
+| $f'(x)$ | $-$             | not defined | $+$        | $0$        | $-$           |
+| $f(x)$  | decreasing      | $0$         | increasing | $\sqrt{2}$ | decreasing    |
+
+Sketch: the graph comes from the asymptote $y = 1$ (from below) as $x \to -\infty$, decreases to
+a corner at $(-1, 0)$, increases to the maximum $(1, \sqrt{2})$, and then decreases towards
+$y = 1$ (from above) as $x \to \infty$.
+
+From this we see that the graph has a global minimum $f(-1) = 0$ and a global maximum
+$f(1) = \sqrt{2}$.
+
+** Answer
+Global minimum $f(-1) = 0$, global maximum $f(1) = \sqrt{2}$. Horizontal asymptote $y = 1$ as
+$x \to \pm\infty$; no vertical asymptotes.
+
+* Problem_23                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-08-15, problem 3
+:REFERENCE:
+:END:
+(a) Find $\displaystyle\int x^3e^x\,dx$. (3 p)
+
+(b) Determine whether the improper integral $\displaystyle\int_0^\infty \frac{e^x}{1 + e^{2x}}\,dx$
+is divergent or convergent, and compute its value if it is convergent. (3 p)
+
+** Hint
+
+** Solution
+(a) Repeated integration by parts gives
+\begin{align*}
+\int x^3e^x\,dx &= x^3e^x - \int 3x^2e^x\,dx = x^3e^x - 3\left(x^2e^x - \int 2xe^x\,dx\right) \\
+&= (x^3 - 3x^2)e^x + 6\int xe^x\,dx = (x^3 - 3x^2)e^x + 6\left(xe^x - \int e^x\,dx\right) \\
+&= (x^3 - 3x^2 + 6x - 6)e^x + C.
+\end{align*}
+
+(b) A primitive function is, with $u = e^x$, $du = e^x\,dx$,
+\[
+\int \frac{e^x}{1 + e^{2x}}\,dx = \int \frac{1}{1 + u^2}\,du = \arctan(u) + C = \arctan(e^x) + C,
+\]
+so
+\begin{align*}
+\int_0^\infty \frac{e^x}{1 + e^{2x}}\,dx
+&= \lim_{N \to \infty} \int_0^N \frac{e^x}{1 + e^{2x}}\,dx
+= \lim_{N \to \infty} \Bigl[\arctan(e^x)\Bigr]_0^N \\
+&= \lim_{N \to \infty} \bigl(\arctan(e^N) - \arctan(1)\bigr) = \frac{\pi}{2} - \frac{\pi}{4} = \frac{\pi}{4}.
+\end{align*}
+
+** Answer
+(a) $(x^3 - 3x^2 + 6x - 6)e^x + C$
+
+(b) Convergent, with value $\dfrac{\pi}{4}$.
+
+* Problem_24                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-08-15, problem 4
+:REFERENCE:
+:END:
+Find all tangents to the graph $y = \ln(x)$ that pass through the point $(0, 1)$. (6 p)
+
+** Hint
+
+** Solution
+Let $f(x) = \ln(x)$, which gives $f'(x) = \frac{1}{x}$. The tangent to $y = f(x)$ at a point
+$(a, f(a))$ has the equation
+\begin{equation}
+\label{eq:p24-tangent}
+y - f(a) = f'(a)(x - a) \iff y - \ln(a) = \frac{1}{a}(x - a).
+\end{equation}
+This tangent passes through the point $(x, y) = (0, 1)$ if
+\[
+1 - \ln(a) = \frac{1}{a}(0 - a) \iff \ln(a) = 2 \iff a = e^2.
+\]
+Inserting this value of $a$ into equation \eqref{eq:p24-tangent} gives the unique tangent
+\[
+y = e^{-2}x + 1.
+\]
+
+** Answer
+$y = e^{-2}x + 1$ (the only such tangent, touching the graph at $x = e^2$).
+
+* Problem_25                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-08-15, problem 5
+:REFERENCE:
+:END:
+Assume that $f(x)$ is a differentiable function and let $g(x) = xf(x)$.
+
+(a) Show, using the definition of the derivative, that
+\[
+g'(x) = f(x) + xf'(x).
+\]
+(4 p)
+
+(b) If the function $f(x)$ also satisfies $f(0) = 0$, must $g(x)$ then have a local extreme
+point at $x = 0$? Justify your answer. (2 p)
+
+** Hint
+
+** Solution
+(a) The definition of the derivative gives
+\begin{align*}
+g'(x) &= \lim_{h \to 0} \frac{g(x + h) - g(x)}{h}
+= \lim_{h \to 0} \frac{(x + h)f(x + h) - xf(x)}{h} \\
+&= \lim_{h \to 0} \left(x\frac{f(x + h) - f(x)}{h} + f(x + h)\right)
+= xf'(x) + f(x),
+\end{align*}
+where in the limit we also used that a differentiable function is always continuous.
+
+(b) We cannot draw any conclusion about whether $g(x)$ has a local extreme point at $x = 0$.
+For example, if $f(x) = x$ we get $g(x) = x^2$, which has a minimum at $x = 0$. If instead we
+have e.g. $f(x) = x^2$, we get $g(x) = x^3$, which does not have an extreme point at $x = 0$.
+
+** Answer
+(a) $g'(x) = f(x) + xf'(x)$ (proof above).
+
+(b) No. E.g. $f(x) = x$ gives $g(x) = x^2$ (minimum at $0$), but $f(x) = x^2$ gives
+$g(x) = x^3$ (no extreme point at $0$).
+
+* Problem_26                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-10-27, problem 1
+:REFERENCE:
+:END:
+Compute, using the methods of this part of the course (so e.g. not with l'Hôpital's rule), the
+limits
+
+(a) $\displaystyle\lim_{x \to 2} \frac{\sqrt{x + 7} - 3}{\sqrt{x - 1} - 1}$, (3 p)
+
+(b) $\displaystyle\lim_{x \to \infty} x\bigl(\ln(2 + x) - \ln(x)\bigr)$. (3 p)
+
+** Hint
+
+** Solution
+(a) Multiplying by the conjugates of both the numerator and the denominator, we get as
+$x \to 2$
+\[
+\frac{\sqrt{x + 7} - 3}{\sqrt{x - 1} - 1}
+= \frac{(x - 2)\left(\sqrt{x - 1} + 1\right)}{(x - 2)\left(\sqrt{x + 7} + 3\right)}
+= \frac{\sqrt{x - 1} + 1}{\sqrt{x + 7} + 3} \to \frac{\sqrt{1} + 1}{\sqrt{9} + 3} = \frac{1}{3}.
+\]
+
+(b) With the logarithm laws and the substitution $t = x/2$ (so $t \to \infty$),
+\begin{align*}
+\lim_{x \to \infty} x\bigl(\ln(2 + x) - \ln(x)\bigr)
+&= \lim_{x \to \infty} \ln\left(1 + \frac{2}{x}\right)^x
+= \lim_{t \to \infty} \ln\left(1 + \frac{1}{t}\right)^{2t} \\
+&= 2\lim_{t \to \infty} \ln\left(1 + \frac{1}{t}\right)^t = 2\ln(e) = 2,
+\end{align*}
+where we used the standard limit for $e$.
+
+** Answer
+(a) $\dfrac{1}{3}$
+
+(b) $2$
+
+* Problem_27                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-10-27, problem 2
+:REFERENCE:
+:END:
+Investigate local and global extreme values and asymptotes of the function
+\[
+f(x) = \frac{|x| - 1}{e^x},
+\]
+and sketch the graph. Convexity need not be investigated. (6 p)
+
+** Hint
+
+** Solution
+The function $f(x) = (|x| - 1)e^{-x}$ is defined and continuous on all of $\mathbb{R}$, so there
+are no vertical asymptotes. We have $\lim_{x \to \infty} f(x) = 0$, so $y = 0$ is a horizontal
+asymptote (as $x \to \infty$). Since $\lim_{x \to -\infty} \frac{f(x)}{x} = \infty$, there is no
+oblique asymptote as $x \to -\infty$.
+
+After simplification,
+\[
+f'(x) =
+\begin{cases}
+xe^{-x}, & x < 0, \\
+(2 - x)e^{-x}, & x > 0,
+\end{cases}
+\]
+so the derivative is $0$ only at $x = 2$. Sign table ($f$ is not differentiable at $x = 0$):
+
+| $x$     | $(-\infty, 0)$ | $0$         | $(0, 2)$   | $2$      | $(2, \infty)$ |
+|---------+----------------+-------------+------------+----------+---------------|
+| $f'(x)$ | $-$            | not defined | $+$        | $0$      | $-$           |
+| $f(x)$  | decreasing     | $-1$        | increasing | $e^{-2}$ | decreasing    |
+
+Sketch: the graph comes down from $+\infty$ as $x \to -\infty$, crosses the $x$-axis at
+$x = -1$, reaches a corner minimum at $(0, -1)$, increases through the zero $x = 1$ to the small
+maximum $(2, e^{-2})$, and then decreases towards $y = 0$ (from above).
+
+From this we see that there is a global minimum at $x = 0$ and a local maximum at $x = 2$, but
+no global maximum.
+
+** Answer
+Global minimum $f(0) = -1$; local maximum $f(2) = e^{-2}$; no global maximum. Horizontal
+asymptote $y = 0$ as $x \to \infty$; no vertical asymptotes and no asymptote as $x \to -\infty$.
+
+* Problem_28                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-10-27, problem 3
+:REFERENCE:
+:END:
+(a) Find the inverse of the function $f(x) = \dfrac{\ln(1 + x)}{3} + 2$. In particular, state
+the domain and range of the inverse. (3 p)
+
+(b) A sequence $(a_k)_{k=0}^{\infty}$ is defined by
+\[
+\begin{cases}
+a_0 = 0, \\
+a_k = \dfrac{4 - a_{k-1}}{2}, \quad k = 1, 2, 3, \ldots
+\end{cases}
+\]
+Compute $a_1$, $a_2$ and $a_3$. Draw a picture of the situation (a so-called cobweb diagram) for
+the sequence, and draw conclusions from the figure about whether the sequence seems to have a
+limit as $k \to \infty$. (3 p)
+
+** Hint
+
+** Solution
+(a) If $x > -1$ we get
+\[
+y = f(x) \iff y = \frac{\ln(1 + x)}{3} + 2 \iff \ln(1 + x) = 3y - 6
+\iff 1 + x = e^{3y - 6} \iff x = e^{3y - 6} - 1.
+\]
+The function $f$ is therefore invertible and $f^{-1}(y) = e^{3y - 6} - 1$. Thus
+$f^{-1}(x) = e^{3x - 6} - 1$, the domain of the inverse is $\mathbb{R}$, and its range is the
+interval $]-1, \infty[$.
+
+(b) We get $a_1 = 2$, $a_2 = 1$ and $a_3 = 3/2$. If we introduce the function
+$f(x) = (4 - x)/2$, the recursion formula is given by $a_k = f(a_{k-1})$ for $k = 1, 2, 3, \ldots$
+
+We draw the two graphs $y = f(x)$ and $y = x$ in the same coordinate system. The intersection
+point of the curves is given by
+\[
+x = f(x) \iff x = \frac{4 - x}{2} \iff x = 4/3,
+\]
+so there is only one intersection point.
+
+Cobweb diagram: starting at $a_0 = 0$, go vertically to the line $y = f(x)$ (height $2$), then
+horizontally to $y = x$, then vertically to $y = f(x)$ again, and so on. The path spirals
+inwards (as a shrinking square spiral) towards the intersection point $(4/3, 4/3)$.
+
+From this it is clear that the sequence will converge to the intersection point, so we
+conclude that $\lim_{k \to \infty} a_k = 4/3$.
+
+** Answer
+(a) $f^{-1}(x) = e^{3x - 6} - 1$, with domain $\mathbb{R}$ and range $]-1, \infty[$.
+
+(b) $a_1 = 2$, $a_2 = 1$, $a_3 = \frac{3}{2}$; the sequence seems to converge to $\frac{4}{3}$.
+
+* Problem_29                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-10-27, problem 4
+:REFERENCE:
+:END:
+(a) Find $\displaystyle\int x^7\ln(x)\,dx$. (3 p)
+
+(b) Compute the integral $\displaystyle\int_0^4 e^{\sqrt{x}}\,dx$. (3 p)
+
+** Hint
+
+** Solution
+(a) Integration by parts gives
+\[
+\int x^7\ln(x)\,dx = \frac{x^8}{8}\ln(x) - \int \frac{x^8}{8}\frac{1}{x}\,dx
+= \frac{x^8}{8}\ln(x) - \frac{1}{8}\int x^7\,dx
+= \frac{x^8}{8}\ln(x) - \frac{1}{8}\frac{x^8}{8} + C = \frac{1}{64}x^8\bigl(8\ln(x) - 1\bigr) + C.
+\]
+
+(b) We make the substitution $t = \sqrt{x}$ ($x = t^2$, $dx = 2t\,dt$) followed by integration by
+parts:
+\[
+\int_0^4 e^{\sqrt{x}}\,dx = 2\int_0^2 te^t\,dt = 2\left(\Bigl[te^t\Bigr]_0^2 - \int_0^2 e^t\,dt\right)
+= 4e^2 - 2\Bigl[e^t\Bigr]_0^2 = 2e^2 + 2.
+\]
+
+** Answer
+(a) $\dfrac{1}{64}x^8\bigl(8\ln(x) - 1\bigr) + C$
+
+(b) $2e^2 + 2$
+
+* Problem_30                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-10-27, problem 5
+:REFERENCE:
+:END:
+(a) Let $f(x) = e^{2x}\sin(3x)$. Find $f'(0)$ directly from the definition of the derivative.
+(2 p)
+
+(b) Differentiate the function $f(x) = \displaystyle\int_0^{\sin(x)} e^{t^2}\,dt$. (2 p)
+
+(c) Give an example of a function $f(x)$ whose graph $y = f(x)$ has the asymptotes $x = 0$ and
+$y = x - 1$. Justify carefully. (2 p)
+
+** Hint
+
+** Solution
+(a) The definition of the derivative gives
+\[
+f'(0) = \lim_{h \to 0} \frac{f(0 + h) - f(0)}{h} = \lim_{h \to 0} \frac{e^{2h}\sin(3h)}{h}
+= \lim_{h \to 0} 3 \cdot e^{2h} \cdot \frac{\sin(3h)}{3h} = 3 \cdot e^0 \cdot 1 = 3,
+\]
+where we used the standard limit for sine.
+
+(b) By the fundamental theorem of calculus and the chain rule,
+\[
+f'(x) = e^{\sin^2(x)}\cos(x).
+\]
+
+(c) If we take for example $f(x) = x - 1 + \frac{1}{x^2}$, we get $\lim_{x \to 0} f(x) = \infty$
+and $\lim_{x \to \pm\infty} \bigl(f(x) - (x - 1)\bigr) = 0$, which shows that we have the given
+asymptotes.
+
+** Answer
+(a) $f'(0) = 3$
+
+(b) $f'(x) = e^{\sin^2(x)}\cos(x)$
+
+(c) E.g. $f(x) = x - 1 + \dfrac{1}{x^2}$.
+
+* Problem_31                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-12-10, problem 1
+:REFERENCE:
+:END:
+Compute, using the methods of this part of the course (so e.g. not with l'Hôpital's rule), the
+limits
+
+(a) $\displaystyle\lim_{n \to \infty} \left(\sqrt{n^2 + an} - \sqrt{n^2 - bn}\right)$, where
+$a, b$ are real constants. (3 p)
+
+(b) $\displaystyle\lim_{x \to 0} \frac{e^{3x} - e^x}{\sin(3x)}$ (3 p)
+
+** Hint
+
+** Solution
+(a) Multiplying by the conjugate expression $\sqrt{n^2 + an} + \sqrt{n^2 - bn}$ we get
+\[
+\sqrt{n^2 + an} - \sqrt{n^2 - bn}
+= \frac{(n^2 + an) - (n^2 - bn)}{\sqrt{n^2 + an} + \sqrt{n^2 - bn}}
+= \frac{a + b}{\sqrt{1 + a/n} + \sqrt{1 - b/n}} \to \frac{a + b}{2}
+\]
+as $n \to \infty$.
+
+(b) The standard limits for the exponential function and sine give
+\[
+\lim_{x \to 0} \frac{e^{3x} - e^x}{\sin(3x)}
+= \lim_{x \to 0} \left(\frac{2}{3} \cdot e^x \cdot \frac{e^{2x} - 1}{2x} \cdot \frac{3x}{\sin(3x)}\right)
+= \frac{2}{3} \cdot e^0 \cdot 1 \cdot 1 = \frac{2}{3}.
+\]
+
+** Answer
+(a) $\dfrac{a + b}{2}$
+
+(b) $\dfrac{2}{3}$
+
+* Problem_32                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-12-10, problem 2
+:REFERENCE:
+:END:
+Investigate local and global extreme values and asymptotes of the function
+\[
+f(x) = \frac{x^2 - 3}{|x - 2|},
+\]
+and sketch the graph. Convexity need not be investigated. (6 p)
+
+** Hint
+
+** Solution
+The function $f(x) = \frac{x^2 - 3}{|x - 2|}$ is defined and continuous for all $x \neq 2$, and
+since $\lim_{x \to 2} f(x) = \infty$, $x = 2$ is the unique vertical asymptote. Polynomial
+division gives
+\[
+f(x) =
+\begin{cases}
+-x - 2 - \dfrac{1}{x - 2}, & x < 2, \\[2ex]
+x + 2 + \dfrac{1}{x - 2}, & x > 2,
+\end{cases}
+\]
+so
+\[
+\lim_{x \to -\infty} \bigl(f(x) - (-x - 2)\bigr) = \lim_{x \to \infty} \bigl(f(x) - (x + 2)\bigr) = 0,
+\]
+and therefore $y = -x - 2$ and $y = x + 2$ are oblique asymptotes. We get
+\[
+f'(x) =
+\begin{cases}
+-1 + \dfrac{1}{(x - 2)^2}, & x < 2, \\[2ex]
+1 - \dfrac{1}{(x - 2)^2}, & x > 2,
+\end{cases}
+\]
+which easily gives that the zeros of the derivative are $x = 1$ and $x = 3$. Sign table:
+
+| $x$     | $(-\infty, 1)$ | $1$  | $(1, 2)$   | $2$         | $(2, 3)$   | $3$ | $(3, \infty)$ |
+|---------+----------------+------+------------+-------------+------------+-----+---------------|
+| $f'(x)$ | $-$            | $0$  | $+$        | not defined | $-$        | $0$ | $+$           |
+| $f(x)$  | decreasing     | $-2$ | increasing | not defined | decreasing | $6$ | increasing    |
+
+Sketch: for $x < 2$ the graph follows the asymptote $y = -x - 2$ as $x \to -\infty$, decreases to
+the minimum $(1, -2)$, then increases towards $+\infty$ at the vertical asymptote $x = 2$. For
+$x > 2$ it comes down from $+\infty$ to the minimum $(3, 6)$ and then increases along the
+asymptote $y = x + 2$.
+
+From this we see that the graph has a local minimum $f(3) = 6$ and a global minimum
+$f(1) = -2$.
+
+** Answer
+Global minimum $f(1) = -2$, local minimum $f(3) = 6$, no maximum. Vertical asymptote $x = 2$;
+oblique asymptotes $y = -x - 2$ as $x \to -\infty$ and $y = x + 2$ as $x \to \infty$.
+
+* Problem_33                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-12-10, problem 3
+:REFERENCE:
+:END:
+(a) Find $\displaystyle\int \frac{x}{\sqrt{x - 2}}\,dx$. (3 p)
+
+(b) Show that the improper integral $\displaystyle\int_0^\infty \frac{\arctan(3x)}{1 + 9x^2}\,dx$ is
+convergent and find its value. (3 p)
+
+** Hint
+
+** Solution
+(a) A linear substitution $t = x - 2$, $dt = dx$ gives
+\begin{align*}
+\int \frac{x}{\sqrt{x - 2}}\,dx &= \int \frac{t + 2}{\sqrt{t}}\,dt = \int \left(t^{1/2} + 2t^{-1/2}\right)dt \\
+&= \frac{2}{3}t^{3/2} + 4t^{1/2} + C = t^{1/2}\left(\frac{2t}{3} + 4\right) + C
+= \frac{2}{3}(x + 4)\sqrt{x - 2} + C.
+\end{align*}
+
+(b) With $u = \arctan(3x)$, $du = \frac{3}{1 + 9x^2}\,dx$,
+\[
+\int \frac{\arctan(3x)}{1 + 9x^2}\,dx = \frac{1}{3}\int u\,du = \frac{u^2}{6} + C
+= \frac{\arctan(3x)^2}{6} + C,
+\]
+so
+\[
+\int_0^\infty \frac{\arctan(3x)}{1 + 9x^2}\,dx
+= \lim_{N \to \infty} \left[\frac{\arctan(3x)^2}{6}\right]_0^N
+= \frac{1}{6}\left(\frac{\pi}{2}\right)^2 = \frac{\pi^2}{24}.
+\]
+
+** Answer
+(a) $\dfrac{2}{3}(x + 4)\sqrt{x - 2} + C$
+
+(b) Convergent, with value $\dfrac{\pi^2}{24}$.
+
+* Problem_34                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-12-10, problem 4
+:REFERENCE:
+:END:
+(a) Find all tangents to the curve $y = \dfrac{x^2}{1 + x^2}$ that pass through the origin.
+
+Tip: There are 3 such tangents. (5 p)
+
+(b) Give (with justification) some point on the $y$-axis that is not passed through by any
+tangent to the curve in (a). (1 p)
+
+** Hint
+
+** Solution
+(a) Let $f(x) = \frac{x^2}{1 + x^2}$, which gives $f'(x) = \frac{2x}{(1 + x^2)^2}$. The tangent to
+$y = f(x)$ at a point $(a, f(a))$ has the equation
+\begin{equation}
+\label{eq:p34-tangent}
+y - f(a) = f'(a)(x - a) \iff y - \frac{a^2}{1 + a^2} = \frac{2a}{(1 + a^2)^2}(x - a).
+\end{equation}
+This tangent passes through the origin $(x, y) = (0, 0)$ if
+\[
+0 - \frac{a^2}{1 + a^2} = \frac{2a}{(1 + a^2)^2}(0 - a)
+\iff -a^2(1 + a^2) = -2a^2 \iff a^2(a - 1)(a + 1) = 0,
+\]
+i.e. for $a = 0, \pm 1$. Inserting these values of $a$ into equation \eqref{eq:p34-tangent} gives
+the three tangents $y = 0$, $y = x/2$ and $y = -x/2$.
+
+(b) If we for example insert the point $(x, y) = (0, 1)$ into equation \eqref{eq:p34-tangent}, we get
+\[
+1 - \frac{a^2}{1 + a^2} = \frac{2a}{(1 + a^2)^2}(0 - a) \iff 1 + a^2 = -2a^2,
+\]
+which has no solution, and therefore no tangent passes through the point $(0, 1)$.
+
+** Answer
+(a) $y = 0$, $y = \dfrac{x}{2}$ and $y = -\dfrac{x}{2}$.
+
+(b) E.g. the point $(0, 1)$.
+
+* Problem_35                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2025-12-10, problem 5
+:REFERENCE:
+:END:
+Consider the function $f(x) = x|x|$ for $x \in \mathbb{R}$.
+
+(a) Show that $f(x)$ is differentiable at the point $x = 0$. (3 p)
+
+(b) Give a (simple) formula for $f'(x)$ that holds for all $x \in \mathbb{R}$. (2 p)
+
+(c) Find a primitive function of $g(x) = |x|$. (1 p)
+
+** Hint
+
+** Solution
+(a) The definition of the derivative gives
+\[
+f'(0) = \lim_{h \to 0} \frac{f(0 + h) - f(0)}{h} = \lim_{h \to 0} \frac{h|h| - 0}{h} = \lim_{h \to 0} |h| = 0.
+\]
+The function $f(x)$ is therefore differentiable at the point $x = 0$, and $f'(0) = 0$.
+
+(b) For $x > 0$ we directly get $f'(x) = 2x$, and for $x < 0$ we get $f'(x) = -2x$. Together
+with the result in (a), we therefore get $f'(x) = 2|x|$.
+
+(c) From the result in (b) it follows directly that $G(x) = \dfrac{x|x|}{2}$ is a primitive
+function of $g(x) = |x|$.
+
+** Answer
+(a) $f'(0) = 0$ (proof above).
+
+(b) $f'(x) = 2|x|$
+
+(c) $G(x) = \dfrac{x|x|}{2}$
+
+* Problem_36                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2026-03-18, problem 1
+:REFERENCE:
+:END:
+Compute the following limits or show that they do not exist:
+\[
+\text{(a) } \lim_{x \to 2} \frac{(x + 3)^2(x - 2)}{x^2 - x - 2}, \qquad
+\text{(b) } \lim_{x \to +\infty} \left(\sqrt{x^2 + 3x + 1} - x\right).
+\]
+Only methods from Analysis part 1 may be used; in particular, l'Hôpital's rule is not allowed.
+(6 p)
+
+** Hint
+
+** Solution
+(a) The denominator has the zeros
+\[
+x = \frac{1}{2} \pm \sqrt{\frac{1}{4} + 2} = \begin{cases} -1 \\ 2 \end{cases}
+\]
+Therefore
+\[
+\frac{(x + 3)^2(x - 2)}{x^2 - x - 2} = \frac{(x + 3)^2(x - 2)}{(x + 1)(x - 2)} = \frac{(x + 3)^2}{x + 1}
+\to \frac{25}{3} \quad \text{as } x \to 2.
+\]
+
+(b) Multiplying by the conjugate expression and dividing by $x$ (with $x > 0$):
+\[
+\sqrt{x^2 + 3x + 1} - x = \frac{x^2 + 3x + 1 - x^2}{\sqrt{x^2 + 3x + 1} + x}
+= \frac{3x + 1}{\sqrt{x^2 + 3x + 1} + x}
+= \frac{3 + \frac{1}{x}}{\sqrt{1 + \frac{3}{x} + \frac{1}{x^2}} + 1}
+\to \frac{3}{2}
+\]
+as $x \to +\infty$.
+
+** Answer
+(a) $\dfrac{25}{3}$
+
+(b) $\dfrac{3}{2}$
+
+* Problem_37                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2026-03-18, problem 2
+:REFERENCE:
+:END:
+Show that the function
+\[
+f(x) = e^x - e^{-x}, \quad x \in \mathbb{R},
+\]
+is injective and compute its inverse function $f^{-1}$. (6 p)
+
+** Hint
+
+** Solution
+We show that $e^x - e^{-x} = y$ has exactly one solution for every $y \in \mathbb{R}$. The
+substitution $t = e^x$ gives
+\[
+t - \frac{1}{t} = y \iff t^2 - yt - 1 = 0 \iff t = \frac{y}{2} \pm \sqrt{\frac{y^2}{4} + 1}.
+\]
+Since $\sqrt{\frac{y^2}{4} + 1} > \frac{y}{2}$ and $t = e^x > 0$, the only solution is
+\[
+e^x = t = \frac{y}{2} + \sqrt{\frac{y^2}{4} + 1},
+\]
+which leads to
+\[
+x = \ln\left(\frac{y}{2} + \sqrt{\frac{y^2}{4} + 1}\right) = \ln\left(y + \sqrt{y^2 + 4}\right) - \ln(2).
+\]
+Therefore $f$ is injective and
+\[
+f^{-1}(x) = \ln\left(x + \sqrt{x^2 + 4}\right) - \ln 2, \quad x \in \mathbb{R}.
+\]
+
+** Answer
+$f$ is injective (each $y$ has exactly one preimage), and
+$f^{-1}(x) = \ln\left(x + \sqrt{x^2 + 4}\right) - \ln 2$, $x \in \mathbb{R}$.
+
+* Problem_38                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2026-03-18, problem 3
+:REFERENCE:
+:END:
+(a) Compute all asymptotes of the graph of
+\[
+g(x) = \frac{x^3 - x^2 + x}{x^2 + 1}, \quad x \in \mathbb{R}.
+\]
+(3 p)
+
+(b) Investigate whether the function
+\[
+f(x) = |x|\sin x, \quad x \in \mathbb{R},
+\]
+is differentiable at $x = 0$, and if so find the derivative $f'(0)$. (3 p)
+
+** Hint
+
+** Solution
+(a) There are no vertical asymptotes, since $g$ is defined and continuous on all of
+$\mathbb{R}$.
+
+Asymptotes at $\pm\infty$: polynomial division gives
+\[
+x^3 - x^2 + x = (x - 1)(x^2 + 1) + 1 \implies g(x) = x - 1 + \frac{1}{x^2 + 1}.
+\]
+Since $x - 1$ is a linear polynomial and
+\[
+\lim_{x \to \pm\infty} \frac{1}{x^2 + 1} = 0,
+\]
+it follows that $g$ has the asymptote $y = x - 1$ both as $x \to +\infty$ and as $x \to -\infty$.
+
+(b) We have
+\[
+\frac{f(0 + h) - f(0)}{h} = \frac{|h|\sin h}{h} = |h| \cdot \frac{\sin h}{h} \to 0 \cdot 1 = 0
+\]
+as $h \to 0$. So $f$ is differentiable at $x = 0$ with $f'(0) = 0$.
+
+** Answer
+(a) The oblique asymptote $y = x - 1$ (as $x \to \pm\infty$); no vertical asymptotes.
+
+(b) Yes, $f$ is differentiable at $x = 0$ and $f'(0) = 0$.
+
+* Problem_39                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2026-03-18, problem 4
+:REFERENCE:
+:END:
+Consider the function $f(x) = (x^2 - x - 1)e^{-x}$, $x \in \mathbb{R}$.
+
+(a) Find all local minimum and maximum points of $f$ and the corresponding minimum and maximum
+values. (3 p)
+
+(b) Find the limits of $f(x)$ as $x \to \pm\infty$. (2 p)
+
+(c) Sketch the graph of $f$. (Convexity need not be investigated.) (1 p)
+
+Tip: $e^{-3} \approx 0.05$.
+
+** Hint
+
+** Solution
+(a) We have
+\[
+f'(x) = (2x - 1)e^{-x} - (x^2 - x - 1)e^{-x} = (-x^2 + 3x)e^{-x} = -x(x - 3)e^{-x},
+\]
+and
+\[
+f'(x) = 0 \iff 0 = -x^2 + 3x = -x(x - 3) \iff x = 0 \text{ or } x = 3.
+\]
+Sign table:
+
+| $x$     | $(-\infty, 0)$ | $0$  | $(0, 3)$   | $3$       | $(3, \infty)$ |
+|---------+----------------+------+------------+-----------+---------------|
+| $f'(x)$ | $-$            | $0$  | $+$        | $0$       | $-$           |
+| $f(x)$  | decreasing     | $-1$ | increasing | $5e^{-3}$ | decreasing    |
+
+Local minimum at $x = 0$ with minimum value $f(0) = -1$. Local maximum at $x = 3$ with maximum
+value $f(3) = 5e^{-3} \approx 0.25$.
+
+(b) As $x \to -\infty$ we have $x^2 - x - 1 \to +\infty$ and $e^{-x} \to +\infty$, so
+$(x^2 - x - 1)e^{-x} \to +\infty$.
+
+As $x \to +\infty$ we have, for $x$ sufficiently large,
+\[
+0 < (x^2 - x - 1)e^{-x} < x^2e^{-x} \to 0 \quad \text{(standard limit)},
+\]
+so $(x^2 - x - 1)e^{-x} \to 0$.
+
+(c) Sketch: the graph comes down from $+\infty$ as $x \to -\infty$, crosses the $x$-axis
+(between $-1$ and $0$), reaches the minimum $(0, -1)$, increases through a zero (between $1$ and
+$2$) to the low maximum $(3, 5e^{-3}) \approx (3, 0.25)$, and then decreases towards $0$
+(from above).
+
+** Answer
+(a) Local minimum $f(0) = -1$; local maximum $f(3) = 5e^{-3} \approx 0.25$.
+
+(b) $\lim_{x \to -\infty} f(x) = +\infty$ and $\lim_{x \to +\infty} f(x) = 0$.
+
+* Problem_40                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2026-03-18, problem 5
+:REFERENCE:
+:END:
+(a) Find
+\[
+\int \sqrt[7]{6x + 5}\,dx.
+\]
+(3 p)
+
+(b) Show that the improper integral
+\[
+\int_0^\infty xe^{-2x}\,dx
+\]
+converges and find its value. (3 p)
+
+** Hint
+
+** Solution
+(a) With $t = 6x + 5$, $dt = 6\,dx$:
+\[
+\int \sqrt[7]{6x + 5}\,dx = \int (6x + 5)^{1/7}\,dx = \frac{1}{6}\int t^{1/7}\,dt
+= \frac{1}{6}\left(\frac{7}{8}t^{8/7}\right) + C = \frac{7}{48}(6x + 5)^{8/7} + C,
+\]
+where $C \in \mathbb{R}$.
+
+(b) Integration by parts (with $u(x) = -\frac{1}{2}e^{-2x}$, $u'(x) = e^{-2x}$, $v(x) = x$,
+$v'(x) = 1$):
+\begin{align*}
+\int_0^b xe^{-2x}\,dx &= \left[-\frac{1}{2}e^{-2x}x\right]_0^b + \frac{1}{2}\int_0^b e^{-2x}\,dx \\
+&= -\frac{1}{2}be^{-2b} + \frac{1}{2}\left(-\frac{1}{2}\right)\Bigl[e^{-2x}\Bigr]_0^b \\
+&= -\frac{1}{2}be^{-2b} - \frac{1}{4}\left(e^{-2b} - 1\right) \to \frac{1}{4} \quad \text{as } b \to \infty.
+\end{align*}
+Hence
+\[
+\int_0^\infty xe^{-2x}\,dx = \frac{1}{4}.
+\]
+
+** Answer
+(a) $\dfrac{7}{48}(6x + 5)^{8/7} + C$
+
+(b) Convergent, with value $\dfrac{1}{4}$.
+
+* Problem_41                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2026-04-15, problem 1
+:REFERENCE:
+:END:
+Compute the following limits or show that they do not exist:
+\[
+\text{(a) } \lim_{x \to +\infty} \left(x^2 - \sqrt{x^4 - 7x^2 + 3}\right), \qquad
+\text{(b) } \lim_{x \to 3} \frac{x^2 - 2x - 3}{x^2 - 7x + 12}.
+\]
+Only methods from Analysis part 1 may be used; in particular, l'Hôpital's rule is not allowed.
+(6 p)
+
+** Hint
+
+** Solution
+(a) Multiplying by the conjugate expression and dividing by $x^2$:
+\begin{align*}
+x^2 - \sqrt{x^4 - 7x^2 + 3}
+&= \frac{x^4 - (x^4 - 7x^2 + 3)}{x^2 + \sqrt{x^4 - 7x^2 + 3}}
+= \frac{7x^2 - 3}{x^2 + \sqrt{x^4 - 7x^2 + 3}} \\
+&= \frac{7 - \frac{3}{x^2}}{1 + \sqrt{1 - \frac{7}{x^2} + \frac{3}{x^4}}}
+\to \frac{7}{2} \quad \text{as } x \to +\infty.
+\end{align*}
+
+(b) Zeros of the numerator and denominator:
+\[
+x^2 - 2x - 3 = 0 \iff x = 1 \pm \sqrt{4} = \begin{cases} -1 \\ 3 \end{cases}, \qquad
+x^2 - 7x + 12 = 0 \iff x = \frac{7}{2} \pm \sqrt{\frac{1}{4}} = \begin{cases} 3 \\ 4 \end{cases}
+\]
+Hence
+\[
+\frac{x^2 - 2x - 3}{x^2 - 7x + 12} = \frac{(x + 1)(x - 3)}{(x - 4)(x - 3)} = \frac{x + 1}{x - 4}
+\to -4 \quad \text{as } x \to 3.
+\]
+
+** Answer
+(a) $\dfrac{7}{2}$
+
+(b) $-4$
+
+* Problem_42                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2026-04-15, problem 2
+:REFERENCE:
+:END:
+(a) Find all asymptotes of the curve $y = \dfrac{2x^3 + x^2 + 2x}{x^2 + 1}$. (3 p)
+
+(b) Find all points at which the tangent to $f(x) = \ln\left(x^2 - \frac{1}{3}\right)$ has slope
+$3$. (3 p)
+
+** Hint
+
+** Solution
+(a) This is a rational function whose denominator has no zeros, so there are no vertical
+asymptotes.
+
+Asymptotes at $\pm\infty$: polynomial division gives
+\[
+2x^3 + x^2 + 2x = (2x + 1)(x^2 + 1) - 1 \implies
+\frac{2x^3 + x^2 + 2x}{x^2 + 1} = 2x + 1 - \frac{1}{x^2 + 1}.
+\]
+Since $\frac{1}{x^2 + 1} \to 0$ as $x \to \pm\infty$, the curve has the asymptote $y = 2x + 1$
+both as $x \to +\infty$ and as $x \to -\infty$.
+
+(b) The slope of the tangent equals the derivative:
+\[
+3 = f'(x) = \frac{1}{x^2 - \frac{1}{3}} \cdot 2x \iff 3x^2 - 1 = 2x
+\iff x^2 - \frac{2}{3}x - \frac{1}{3} = 0 \iff x = \frac{1}{3} \pm \sqrt{\frac{1}{9} + \frac{1}{3}}
+= \begin{cases} -\frac{1}{3} \\ 1 \end{cases}
+\]
+However, $f$ is undefined at $x = -\frac{1}{3}$ (since $\frac{1}{9} - \frac{1}{3} < 0$). The
+only point where the slope of the tangent is $3$ is $x = 1$.
+
+** Answer
+(a) The oblique asymptote $y = 2x + 1$ (as $x \to \pm\infty$); no vertical asymptotes.
+
+(b) Only at $x = 1$, i.e. the point $\left(1, \ln\frac{2}{3}\right)$.
+
+* Problem_43                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2026-04-15, problem 3
+:REFERENCE:
+:END:
+Consider the function $g(x) = |x^2 - 1|$, $x \in \mathbb{R}$.
+
+(a) Find all points at which $g$ attains a local minimum or maximum. (3 p)
+
+(b) Investigate where $g$ is convex and where it is concave. (2 p)
+
+(c) Sketch the graph of $g$. (1 p)
+
+** Hint
+
+** Solution
+(a) $x^2 - 1 = 0 \iff x = \pm 1$, and we have the sign table
+
+| $x$       | $(-\infty, -1)$ | $-1$ | $(-1, 1)$ | $1$ | $(1, \infty)$ |
+|-----------+-----------------+------+-----------+-----+---------------|
+| $x^2 - 1$ | $+$             | $0$  | $-$       | $0$ | $+$           |
+
+so
+\[
+g(x) =
+\begin{cases}
+1 - x^2, & -1 \leq x \leq 1, \\
+x^2 - 1, & \text{otherwise}.
+\end{cases}
+\]
+$g$ is (potentially) not differentiable at $x = \pm 1$; otherwise
+\[
+g'(x) =
+\begin{cases}
+-2x, & -1 < x < 1, \\
+2x, & \text{otherwise}.
+\end{cases}
+\]
+So $g'(x) = 0 \iff x = 0$. Sign table:
+
+| $x$     | $(-\infty, -1)$ | $(-1, 0)$  | $(0, 1)$   | $(1, \infty)$ |
+|---------+-----------------+------------+------------+---------------|
+| $g'(x)$ | $-$             | $+$        | $-$        | $+$           |
+| $g(x)$  | decreasing      | increasing | decreasing | increasing    |
+
+$g$ has local minima at $x = \pm 1$ and a local maximum at $x = 0$.
+
+(b) The second derivative is
+\[
+g''(x) =
+\begin{cases}
+-2, & -1 < x < 1, \\
+2, & \text{otherwise},
+\end{cases}
+\]
+so $g$ is convex on both $(-\infty, -1)$ and $(1, \infty)$, and concave on $(-1, 1)$.
+
+(c) Sketch: a "W"-like shape. The graph comes down like a parabola to the corner $(-1, 0)$,
+rises as an upside-down parabola to the top $(0, 1)$, comes down to the corner $(1, 0)$, and then
+rises like a parabola again.
+
+** Answer
+(a) Local minima at $x = \pm 1$ (value $0$), local maximum at $x = 0$ (value $1$).
+
+(b) Convex on $(-\infty, -1)$ and on $(1, \infty)$; concave on $(-1, 1)$.
+
+* Problem_44                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2026-04-15, problem 4
+:REFERENCE:
+:END:
+(a) Compute
+\[
+\int_0^\pi x\sin(5x)\,dx.
+\]
+(3 p)
+
+(b) Find
+\[
+\int \frac{1}{(x^2 + 1)\arctan x}\,dx.
+\]
+(3 p)
+
+** Hint
+
+** Solution
+(a) Integration by parts with $u(x) = -\frac{1}{5}\cos(5x)$, $u'(x) = \sin(5x)$, $v(x) = x$,
+$v'(x) = 1$:
+\begin{align*}
+\int_0^\pi x\sin(5x)\,dx &= \int_0^\pi u'(x)v(x)\,dx = \Bigl[u(x)v(x)\Bigr]_0^\pi - \int_0^\pi u(x)v'(x)\,dx \\
+&= -\frac{1}{5}\cos(5\pi)\pi - \int_0^\pi \left(-\frac{1}{5}\cos(5x)\right) \cdot 1\,dx \\
+&= \frac{\pi}{5} + \frac{1}{5} \cdot \frac{1}{5}\Bigl[\sin(5x)\Bigr]_0^\pi = \frac{\pi}{5}.
+\end{align*}
+
+(b) Substituting $t = \arctan x$, $dt = \frac{1}{1 + x^2}\,dx$:
+\[
+\int \frac{1}{(x^2 + 1)\arctan x}\,dx = \int \frac{1}{t}\,dt = \ln|t| + C = \ln|\arctan x| + C.
+\]
+
+** Answer
+(a) $\dfrac{\pi}{5}$
+
+(b) $\ln|\arctan x| + C$
+
+* Problem_45                                      :mm2001:drill:exam_problem:
+:PROPERTIES:
+:ID:
+:SOURCE:    MM2001 Exam 2026-04-15, problem 5
+:REFERENCE:
+:END:
+Let $p : \mathbb{R} \to \mathbb{R}$ be a positive, differentiable function.
+
+(a) Show using the definition of the derivative that $f(x) = \sqrt{p(x)}$ is differentiable with
+$f'(x) = \dfrac{p'(x)}{2\sqrt{p(x)}}$. (3 p)
+
+(b) Assume now in addition that $p$ is convex and twice differentiable. Is it true or false that
+the function $g(x) := (p(x))^2$ is convex? Justify your answer carefully! (3 p)
+
+** Hint
+
+** Solution
+(a) For $f(x) = \sqrt{p(x)}$, $x \in \mathbb{R}$:
+\[
+\frac{f(x + h) - f(x)}{h} = \frac{\sqrt{p(x + h)} - \sqrt{p(x)}}{h}
+= \frac{p(x + h) - p(x)}{h\left(\sqrt{p(x + h)} + \sqrt{p(x)}\right)}
+\to p'(x) \cdot \frac{1}{2\sqrt{p(x)}}
+\]
+as $h \to 0$ (since $p$ is continuous, and so is $\sqrt{\cdot}$). Hence $f$ is differentiable with
+$f'(x) = \dfrac{p'(x)}{2\sqrt{p(x)}}$.
+
+(b) Since $p$ is convex and twice differentiable, $p''(x) \geq 0$ for all $x$. We have
+\[
+g'(x) = 2p(x)p'(x),
+\]
+\[
+g''(x) = 2\underbrace{(p'(x))^2}_{\geq 0} + 2\underbrace{p(x)}_{> 0}\underbrace{p''(x)}_{\geq 0} \geq 0
+\quad \text{for all } x.
+\]
+Hence $g$ is convex.
+
+** Answer
+(a) $f'(x) = \dfrac{p'(x)}{2\sqrt{p(x)}}$ (proof above).
+
+(b) True: $g$ is convex, since $g'' = 2(p')^2 + 2pp'' \geq 0$.

@@ -1,9 +1,9 @@
 #+TITLE: All Seminars
-#+STARTUP: overview
+#+STARTUP: overview latexpreview
 #+OPTIONS: toc:nil
 * Seminarium 1
 ** Problem
-Om $n$ är ett heltal sådant att $3 \mid n$, då är $9$ en delare till $(4n+3)^2$.
+Bevisa att om $n$ är ett heltal sådant att $3 \mid n$, då är $9$ en delare till $(4n+3)^2$.
 ** Bevis
 Att $3$ delar $n$ och $9$ delar $(4n+3)^2$ betyder enlight sats 5.2 (ALG) att det
 existerar några heltal $a, b$ sådanna att
@@ -60,7 +60,7 @@ Observera att vänsterledet är positivt när $2 \leq x \leq 6$, medans högerle
 kommer vara negativt vilket betyder att ekvationen saknar lösning.
 
 #+TITLE: Seminarium 3
-#+AUTHOR: Tim Waker, Grupp 7
+
 
 * Seminarium 3
 ** Problem
