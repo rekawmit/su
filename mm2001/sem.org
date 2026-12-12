@@ -59,7 +59,6 @@ x + 1 = -4\sqrt{x-1}.
 Observera att vänsterledet är positivt när $2 \leq x \leq 6$, medans högerledet alltid
 kommer vara negativt vilket betyder att ekvationen saknar lösning.
 
-#+TITLE: Seminarium 3
 
 * Seminarium 3
 ** Problem
