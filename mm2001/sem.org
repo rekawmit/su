@@ -61,7 +61,6 @@ kommer vara negativt vilket betyder att ekvationen saknar lösning.
 
 #+TITLE: Seminarium 3
 
-
 * Seminarium 3
 ** Problem
 Beräkna gränsvärdet
